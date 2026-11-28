@@ -1,0 +1,211 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Navbar from '../components/Navbar';
+import ContactSection from '../components/ContactSection.astro';
+import ChampagneButton from '../components/ChampagneButton.astro';
+import { getAlternateUrl, getHomeUrl, getWorkUrl, useTranslations } from '../i18n/utils';
+import type { Locale } from '../i18n/ui';
+
+interface NextWorkLink {
+  slugId: string;
+  title: string;
+  category: string;
+  year: string;
+}
+
+interface Props {
+  lang: Locale;
+  title: string;
+  category: string;
+  year: string;
+  role: string;
+  summary: string;
+  coverImage: string;
+  coverAlt: string;
+  techStack: string[];
+  liveUrl?: string;
+  githubUrl?: string;
+  metrics?: { label: string; value: string }[];
+  nextWork?: NextWorkLink;
+}
+
+const {
+  lang,
+  title,
+  category,
+  year,
+  role,
+  summary,
+  coverImage,
+  coverAlt,
+  techStack,
+  liveUrl,
+  githubUrl,
+  metrics,
+  nextWork,
+} = Astro.props;
+
+const t = useTranslations(lang);
+const homeHref = getHomeUrl(lang);
+const worksHref = `${homeHref}#works`;
+const enHref = getAlternateUrl(Astro.url.pathname, 'en');
+const idHref = getAlternateUrl(Astro.url.pathname, 'id');
+const pageTitle = `${title} — ${t.meta.workTitleSuffix}`;
+---
+
+<BaseLayout title={pageTitle} description={summary} lang={lang} ogImage={coverImage}>
+  <!-- Minimal Dark Case Study Header -->
+  <div class="mx-auto max-w-[1280px] px-4 pt-4 sm:px-6 sm:pt-6">
+    <div class="relative overflow-hidden rounded-[24px] md:rounded-[32px] bg-[#0B1120] text-[#F8FAFC] border border-white/[0.08]">
+      <div
+        class="pointer-events-none absolute inset-0 bg-dot-grid opacity-35 [mask-image:radial-gradient(ellipse_at_top_right,black_30%,transparent_75%)]"
+        aria-hidden="true"
+      >
+      </div>
+
+      <Navbar
+        client:load
+        lang={lang}
+        labels={t.nav}
+        homeHref={homeHref}
+        enHref={enHref}
+        idHref={idHref}
+        isHome={false}
+      />
+
+      <div class="relative z-10 px-5 pt-4 pb-10 sm:px-8 sm:pb-12 lg:px-10 lg:pb-14">
+        <a
+          href={worksHref}
+          class="inline-flex items-center gap-2 font-mono text-xs text-[#94A3B8] hover:text-[#D6B472] transition-colors"
+        >
+          <span aria-hidden="true">←</span>
+          <span>{t.caseStudy.backToWorks}</span>
+        </a>
+
+        <div class="mt-6 max-w-4xl">
+          <span class="inline-flex items-center gap-2 rounded-full border border-[#D6B472]/30 bg-[#D6B472]/10 px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.14em] text-[#D6B472]">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#D6B472]"></span>
+            {category}
+          </span>
+
+          <h1 class="mt-5 font-display text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.08] tracking-[-0.025em] text-[#F8FAFC]">
+            {title}
+          </h1>
+
+          <p class="mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-[#CBD5E1]">
+            {summary}
+          </p>
+
+          {(liveUrl || githubUrl) && (
+            <div class="mt-7 flex flex-wrap items-center gap-3">
+              {liveUrl && (
+                <ChampagneButton href={liveUrl} label={t.caseStudy.liveDemo} target="_blank" />
+              )}
+              {githubUrl && (
+                <a
+                  href={githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] hover:border-[#D6B472]/50 hover:text-[#D6B472] px-5 py-2.5 text-sm font-medium text-[#F8FAFC] transition-colors"
+                >
+                  <span>{t.caseStudy.sourceCode}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              )}
+            </div>
+          )}
+        </div>
+
+        <!-- Metadata Grid -->
+        <div class="mt-10 grid grid-cols-1 gap-6 border-t border-white/10 pt-7 sm:grid-cols-2 lg:grid-cols-12">
+          <div class="lg:col-span-2">
+            <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#94A3B8]">
+              {t.caseStudy.year}
+            </p>
+            <p class="mt-1.5 font-mono text-sm text-[#F8FAFC]">{year}</p>
+          </div>
+          <div class="lg:col-span-3">
+            <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#94A3B8]">
+              {t.caseStudy.role}
+            </p>
+            <p class="mt-1.5 text-sm text-[#F8FAFC]">{role}</p>
+          </div>
+          <div class="sm:col-span-2 lg:col-span-7">
+            <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#94A3B8]">
+              {t.caseStudy.techStack}
+            </p>
+            <div class="mt-2 flex flex-wrap gap-2">
+              {
+                techStack.map((tech) => (
+                  <span class="rounded-full border border-white/10 bg-[#131C31] px-3 py-1 font-mono text-xs text-[#CBD5E1]">
+                    {tech}
+                  </span>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+
+        {metrics && metrics.length > 0 && (
+          <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {
+              metrics.map((m) => (
+                <div class="rounded-xl border border-white/10 bg-[#131C31]/80 px-4 py-3.5">
+                  <p class="font-display text-lg sm:text-xl font-semibold text-[#D6B472]">{m.value}</p>
+                  <p class="mt-1 font-mono text-[11px] text-[#94A3B8]">{m.label}</p>
+                </div>
+              ))
+            }
+          </div>
+        )}
+
+        <!-- Cover Visual -->
+        <div class="mt-9 overflow-hidden rounded-2xl border border-white/10 bg-[#131C31] aspect-[16/10]">
+          <img
+            src={coverImage}
+            alt={coverAlt}
+            loading="eager"
+            class="h-full w-full object-cover object-top"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Structured MDX Prose Body -->
+  <main id="main-content" class="mx-auto max-w-[1280px] px-4 pt-14 pb-6 sm:px-6 lg:pt-20">
+    <article class="case-study-prose mx-auto max-w-3xl">
+      <slot />
+    </article>
+
+    <!-- Bottom Next Case Study & Project Discussion Strip -->
+    <div class="mx-auto mt-16 max-w-3xl space-y-5 border-t border-[#E6E2DA] pt-10">
+      {nextWork && (
+        <a
+          href={getWorkUrl(nextWork.slugId, lang)}
+          class="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-[#E6E2DA] bg-white p-6 transition-all hover:border-[#0B1120] hover:shadow-sm"
+        >
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[#64748B]">
+              {t.caseStudy.nextProject} · {nextWork.year}
+            </p>
+            <h2 class="mt-1.5 font-display text-xl sm:text-2xl font-semibold text-[#0F172A] group-hover:text-[#0B1120]">
+              {nextWork.title}
+            </h2>
+            <p class="mt-1 font-mono text-xs text-[#475569]">{nextWork.category}</p>
+          </div>
+          <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0B1120] text-[#D6B472] transition-transform group-hover:translate-x-1">
+            →
+          </span>
+        </a>
+      )}
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-[#0B1120] px-6 py-6 text-[#F8FAFC]">
+        <p class="font-display text-lg font-medium">{t.caseStudy.discussPrompt}</p>
+        <ChampagneButton href="#contact" label={t.caseStudy.discussCta} />
+      </div>
+    </div>
+  </main>
+
+  <ContactSection lang={lang} />
+</BaseLayout>

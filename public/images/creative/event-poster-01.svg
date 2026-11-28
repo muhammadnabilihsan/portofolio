@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <rect width="800" height="1000" fill="#F8F7F4" />
+  <rect x="44" y="44" width="712" height="912" rx="24" fill="#0B1120" />
+  <rect x="84" y="88" width="632" height="1" fill="#FFFFFF" fill-opacity="0.15" />
+  <text x="84" y="132" fill="#D6B472" font-family="monospace" font-size="15" letter-spacing="2.5">MAKASSAR · SOUTH SULAWESI · NOV 2026</text>
+  <text x="84" y="346" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="184" font-weight="800" letter-spacing="-8">26</text>
+  <text x="348" y="256" fill="#D6B472" font-family="system-ui, sans-serif" font-size="42" font-weight="700">YOUTH</text>
+  <text x="348" y="308" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="42" font-weight="700">TECH</text>
+  <text x="348" y="360" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="42" font-weight="700">FORUM</text>
+  <rect x="84" y="424" width="632" height="248" rx="18" fill="#131C31" stroke="#D6B472" stroke-opacity="0.35" />
+  <line x1="120" y1="484" x2="680" y2="484" stroke="#FFFFFF" stroke-opacity="0.1" />
+  <line x1="120" y1="544" x2="680" y2="544" stroke="#FFFFFF" stroke-opacity="0.1" />
+  <line x1="120" y1="604" x2="680" y2="604" stroke="#FFFFFF" stroke-opacity="0.1" />
+  <text x="120" y="468" fill="#D6B472" font-family="monospace" font-size="16">09:00  KEYNOTE · PRACTICAL AI ENGINEERING</text>
+  <text x="120" y="528" fill="#F8FAFC" font-family="monospace" font-size="16">11:00  WORKSHOP · FULLSTACK ARCHITECTURE</text>
+  <text x="120" y="588" fill="#F8FAFC" font-family="monospace" font-size="16">14:00  PANEL · DIGITAL PUBLIC SYSTEMS</text>
+  <text x="120" y="646" fill="#94A3B8" font-family="monospace" font-size="15">VENUE: MAKASSAR CONVENTION HALL</text>
+  <text x="84" y="766" fill="#94A3B8" font-family="monospace" font-size="15">KEY VISUAL &amp; EVENT POSTER SYSTEM</text>
+</svg>

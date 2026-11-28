@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HeroSection from '../../components/HeroSection.astro';
+import AboutSection from '../../components/AboutSection.astro';
+import CapabilitiesSection from '../../components/CapabilitiesSection.astro';
+import WorksSection from '../../components/WorksSection.astro';
+import CreativeSection from '../../components/CreativeSection.astro';
+import ContactSection from '../../components/ContactSection.astro';
+import { useTranslations } from '../../i18n/utils';
+
+const lang = 'id';
+const t = useTranslations(lang);
+---
+
+<BaseLayout title={t.meta.homeTitle} description={t.meta.homeDescription} lang={lang}>
+  <main id="main-content">
+    <HeroSection lang={lang} />
+    <AboutSection lang={lang} />
+    <CapabilitiesSection lang={lang} />
+    <WorksSection lang={lang} />
+    <CreativeSection lang={lang} />
+  </main>
+  <ContactSection lang={lang} />
+</BaseLayout>

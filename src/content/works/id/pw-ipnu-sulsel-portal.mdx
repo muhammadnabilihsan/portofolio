@@ -1,0 +1,104 @@
+---
+slugId: "pw-ipnu-sulsel-portal"
+locale: "id"
+title: "Portal Organisasi PW IPNU Sulawesi Selatan"
+shortTitle: "Portal PW IPNU Sulsel"
+category: "Fullstack & 3D Web"
+year: "NOV 2026"
+order: 1
+role: "Lead Fullstack Engineer & UI Designer"
+summary: "Ekosistem web organisasi tingkat provinsi yang menyatukan database anggota terintegrasi dengan verifikasi kader dua tahap, monitoring Surat Pengesahan (SP) PC, portal Lembaga Pers, serta peta demografi 3D interaktif Sulawesi Selatan."
+coverImage: "/images/works/pw-ipnu-sulsel-cover.png"
+coverAlt: "Halaman utama Sistem Informasi dan Portal Resmi PW IPNU Sulawesi Selatan"
+techStack:
+  - "Laravel"
+  - "Inertia.js"
+  - "React"
+  - "TypeScript"
+  - "FilamentPHP"
+  - "React Three Fiber"
+  - "Tailwind CSS"
+  - "MySQL"
+  - "IDCloudHost"
+liveUrl: "https://pwipnusulsel.or.id"
+githubUrl: "https://github.com/muhammadnabilihsan"
+metrics:
+  - label: "Cakupan Wilayah"
+    value: "24 Kab/Kota"
+  - label: "Panel Admin"
+    value: "FilamentPHP"
+  - label: "Visualisasi 3D"
+    value: "React Three Fiber"
+  - label: "Deployment"
+    value: "IDCloudHost"
+---
+
+import ArchitectureDiagram from '../../../components/mdx/ArchitectureDiagram.astro';
+import CaseCallout from '../../../components/mdx/CaseCallout.astro';
+import ScreenshotGrid from '../../../components/mdx/ScreenshotGrid.astro';
+
+## Gambaran Umum & Konteks
+
+PW IPNU Sulawesi Selatan mengoordinasikan operasional cabang pelajar di 24 kabupaten dan kota di Sulawesi Selatan. Sebelum sistem ini dibangun, publikasi berita, struktur kepengurusan cabang, arsip Surat Keputusan (*SK*), dan data keanggotaan tersebar di berbagai grup pesan, folder penyimpanan terpisah, dan spreadsheet manual.
+
+Tujuan proyek ini adalah menyatukan komunikasi publik dan alur kerja kesekretariatan dalam satu aplikasi web yang terstruktur. Selain berfungsi sebagai portal informasi dan ruang literasi Lembaga Pers, sistem ini menghadirkan **Database Anggota** terpusat dengan verifikasi dua tahap (tingkat cabang PC dan otorisasi wilayah PW) serta peta demografi 3D interaktif untuk memantau sebaran kader dan status masa khidmat Surat Pengesahan (SP) cabang secara cepat.
+
+## Tantangan Utama
+
+- **Alur Keanggotaan & Pengarsipan yang Terpecah:** Pengurus membutuhkan cara yang konsisten untuk menginput data anggota dan dokumen resmi tanpa duplikasi data maupun hilangnya riwayat verifikasi.
+- **Pemisahan Peran Wilayah dan Cabang:** Pengurus tingkat provinsi memerlukan otoritas penuh untuk persetujuan dan publikasi, sementara operator cabang hanya boleh mengelola data pada cakupan wilayahnya.
+- **Performa Peta 3D pada Perangkat Menengah:** Merender peta interaktif Sulawesi Selatan di dalam portal web menuntut optimasi geometri dan pemuatan bertahap agar tetap ringan di ponsel maupun laptop standar.
+- **Kemudahan Pemeliharaan Produksi:** Dengan tim teknis organisasi yang ringkas, arsitektur perlu tetap sederhana untuk dideploy namun tetap menyediakan pengalaman antarmuka modern yang aman secara tipe (*type-safe*).
+
+## Arsitektur Sistem
+
+Untuk menyeimbangkan produktivitas pengembangan dengan deployment yang praktis di **IDCloudHost**, sistem dibangun menggunakan inti monolitik **Laravel** yang melayani dua antarmuka utama: portal publik berbasis **Inertia.js + React + TypeScript** dan panel operasional **FilamentPHP**.
+
+<ArchitectureDiagram
+  variant="ipnu-portal"
+  lang="id"
+  caption="Gbr 1. Arsitektur Laravel terpadu yang melayani portal publik Inertia/React (termasuk peta 3D R3F) sekaligus konsol kesekretariatan FilamentPHP."
+/>
+
+<CaseCallout label="Keputusan Arsitektur — Monolit Terstruktur dibanding API Terpisah">
+  Memadukan Laravel dengan Inertia.js menghilangkan kerumitan pengelolaan token autentikasi terpisah, konfigurasi CORS, serta duplikasi validasi. Routing sisi server menjaga perpindahan halaman tetap cepat, sementara TypeScript memastikan kontrak data antara backend dan komponen peta 3D selalu konsisten.
+</CaseCallout>
+
+## Sorotan Implementasi
+
+### 1. Database Anggota Terintegrasi & Verifikasi Dua Tahap
+Calon kader mengisi profil pendataan melalui formulir Inertia dengan validasi ketat. Data masuk ke alur verifikasi dua tahap pada FilamentPHP—dimulai dari verifikasi tahap 1 oleh pengurus cabang (*PC*) lalu otorisasi akhir oleh pengurus wilayah (*PW*)—sehingga database anggota di 24 kabupaten/kota tetap akurat, bebas duplikasi, dan mudah diaudit.
+
+### 2. Pengarsipan Dokumen & Pencarian Terindeks
+Dokumen SK, pedoman organisasi, dan notulensi disimpan bersama metadata terstruktur (nomor surat, periode, kategori, dan referensi cabang). Pengurus mengunggah berkas PDF langsung dari panel FilamentPHP, sementara publik dapat menyaring dan mengunduh arsip terbuka secara rapi di portal utama.
+
+### 3. Peta Demografi 3D Interaktif (React Three Fiber)
+Data demografi dari 24 kabupaten/kota diagregasi dan di-cache di sisi Laravel sebelum dikirim ke kanvas **React Three Fiber** yang dimuat secara *lazy-load*. Saat pengguna menyorot atau memilih wilayah tertentu, mesh daerah terangkat halus dan panel telemetri di sampingnya menampilkan ringkasan jumlah cabang dan kader—dilengkapi daftar 2D yang ramah navigasi keyboard.
+
+### 4. Kesiapan Produksi di IDCloudHost
+Aset frontend dibundel dengan Vite menggunakan *code-splitting* khusus untuk pustaka Three.js dan React Three Fiber agar halaman awal tetap ringan. Kueri basis data untuk agregasi demografi dan indeks berita didukung indeks relasional serta cache berdurasi singkat.
+
+## Hasil & Tangkapan Layar
+
+Portal yang telah berjalan di produksi memberikan PW IPNU Sulawesi Selatan fondasi digital yang tertata—menggantikan distribusi file manual dengan sistem arsip yang dapat diaudit serta visualisasi sebaran organisasi yang informatif.
+
+<ScreenshotGrid
+  items={[
+    {
+      src: '/images/works/pw-ipnu-screen-map.png',
+      alt: 'Peta geospasial 3D demografis 24 cabang Sulawesi Selatan dengan indikator status Surat Pengesahan',
+      caption: '01 / Peta geospasial 3D 24 cabang Sulawesi Selatan untuk memantau status Surat Pengesahan (SP) PC dan persebaran kader.',
+      wide: true,
+    },
+    {
+      src: '/images/works/pw-ipnu-screen-admin.png',
+      alt: 'Dasbor admin FilamentPHP PC IPNU Makassar untuk verifikasi kader dua tahap dan manajemen SP',
+      caption: '02 / Dasbor FilamentPHP berbasis peran cabang untuk verifikasi kader dua tahap, status SP, dan struktur kepengurusan.',
+    },
+    {
+      src: '/images/works/pw-ipnu-screen-berita.png',
+      alt: 'Portal Lembaga Pers menampilkan berita utama, rilis pers, dan opini kader dengan filter kategori',
+      caption: '03 / Portal Lembaga Pers untuk publikasi berita utama, rilis pers, opini kader, dan kajian pelajar.',
+    },
+  ]}
+/>

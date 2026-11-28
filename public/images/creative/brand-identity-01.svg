@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <rect width="800" height="1000" fill="#F8F7F4" />
+  <!-- Top Navy Stationery Card -->
+  <rect x="76" y="114" width="648" height="378" rx="26" fill="#0B1120" />
+  <circle cx="154" cy="196" r="34" stroke="#D6B472" stroke-width="2" />
+  <text x="154" y="205" text-anchor="middle" fill="#D6B472" font-family="monospace" font-size="18" font-weight="700">NI</text>
+  <text x="120" y="346" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="44" font-weight="700" letter-spacing="-1">Nabil<tspan fill="#D6B472">.</tspan></text>
+  <text x="120" y="392" fill="#94A3B8" font-family="monospace" font-size="16">EXECUTIVE ENGINEERING × CREATIVE STUDIO</text>
+  <line x1="120" y1="436" x2="680" y2="436" stroke="#FFFFFF" stroke-opacity="0.12" />
+  <!-- Bottom Palette Swatches -->
+  <rect x="76" y="532" width="198" height="236" rx="20" fill="#0B1120" />
+  <text x="102" y="726" fill="#94A3B8" font-family="monospace" font-size="14">#0B1120</text>
+  <rect x="301" y="532" width="198" height="236" rx="20" fill="#D6B472" />
+  <text x="327" y="726" fill="#0B1120" font-family="monospace" font-size="14">#D6B472</text>
+  <rect x="526" y="532" width="198" height="236" rx="20" fill="#FFFFFF" stroke="#E6E2DA" stroke-width="2" />
+  <text x="552" y="726" fill="#475569" font-family="monospace" font-size="14">#F8F7F4</text>
+</svg>

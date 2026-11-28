@@ -1,0 +1,49 @@
+---
+import { getCollection, render } from 'astro:content';
+import CaseStudyLayout from '../../../layouts/CaseStudyLayout.astro';
+
+export async function getStaticPaths() {
+  const idWorks = await getCollection('works', ({ data }) => data.locale === 'id');
+  const sorted = idWorks.sort((a, b) => a.data.order - b.data.order);
+
+  return sorted.map((entry, index) => {
+    const nextEntry = sorted[(index + 1) % sorted.length];
+    return {
+      params: { slug: entry.data.slugId },
+      props: {
+        entry,
+        nextWork:
+          nextEntry && nextEntry.data.slugId !== entry.data.slugId
+            ? {
+                slugId: nextEntry.data.slugId,
+                title: nextEntry.data.title,
+                category: nextEntry.data.category,
+                year: nextEntry.data.year,
+              }
+            : undefined,
+      },
+    };
+  });
+}
+
+const { entry, nextWork } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<CaseStudyLayout
+  lang="id"
+  title={entry.data.title}
+  category={entry.data.category}
+  year={entry.data.year}
+  role={entry.data.role}
+  summary={entry.data.summary}
+  coverImage={entry.data.coverImage}
+  coverAlt={entry.data.coverAlt}
+  techStack={entry.data.techStack}
+  liveUrl={entry.data.liveUrl}
+  githubUrl={entry.data.githubUrl}
+  metrics={entry.data.metrics}
+  nextWork={nextWork}
+>
+  <Content />
+</CaseStudyLayout>

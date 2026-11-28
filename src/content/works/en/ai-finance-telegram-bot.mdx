@@ -1,0 +1,98 @@
+---
+slugId: "ai-finance-telegram-bot"
+locale: "en"
+title: "AI-Assisted Finance Telegram Bot"
+shortTitle: "AI Finance Telegram Bot"
+category: "AI & Backend Automation"
+year: "NOV 2026"
+order: 2
+role: "Backend & AI Automation Engineer"
+summary: "A low-friction personal finance logging system combining Telegram voice-note parsing via Gemini API, fast local SQLite persistence, asynchronous Google Sheets syncing, and automated budget alerts."
+coverImage: "/images/works/ai-finance-bot-cover.png"
+coverAlt: "CAFI personal finance Google Sheets dashboard automatically synchronized from the Telegram bot"
+techStack:
+  - "Python"
+  - "FastAPI"
+  - "aiogram v3"
+  - "SQLModel"
+  - "Gemini API"
+  - "SQLite"
+  - "Google Sheets (gspread)"
+  - "Linux VPS"
+githubUrl: "https://github.com/muhammadnabilihsan"
+metrics:
+  - label: "Input Mode"
+    value: "Voice & Text"
+  - label: "Primary Store"
+    value: "Local SQLite"
+  - label: "Budget Guards"
+    value: "80% & 100%"
+  - label: "Runtime"
+    value: "Linux VPS"
+---
+
+import ArchitectureDiagram from '../../../components/mdx/ArchitectureDiagram.astro';
+import CaseCallout from '../../../components/mdx/CaseCallout.astro';
+import ScreenshotGrid from '../../../components/mdx/ScreenshotGrid.astro';
+
+## Overview & Context
+
+Most personal finance apps fail not because they lack charts, but because manual data entry creates friction right when a transaction happens. Opening a dedicated mobile app, picking a category, typing an amount, and waiting for sync often gets postponed until receipts are forgotten.
+
+This project addresses that friction directly inside **Telegram**. Users log expenses simply by sending a short natural-language voice note or quick text message (for example, *"Coffee and lunch 48k"*). The backend extracts structured transaction fields with **Gemini API**, commits locally to **SQLite** in milliseconds, confirms immediately in chat, and mirrors records asynchronously to **Google Sheets** for long-term spreadsheet visibility.
+
+## Key Challenges
+
+- **Handling Unstructured Voice & Mixed-Language Input:** Spoken Indonesian and English phrases frequently mix shorthand amounts (*"35rb"*, *"48k"*, *"seratus lima puluh"*) and informal category descriptions that brittle regex parsers miss.
+- **Eliminating Google Sheets API Latency:** Writing directly to Google Sheets inside the user request cycle introduces unpredictable latency and occasional rate-limit failures, degrading chat responsiveness.
+- **Preventing Silent Overspending:** Logging expenses passively is not enough—users need timely, non-intrusive feedback the moment category spending crosses critical thresholds.
+- **Data Ownership & Portability on a Lightweight VPS:** Running on a compact Linux VPS required minimal memory footprint and a dependable way to back up the database without external SaaS lock-in.
+
+## System Architecture
+
+The service runs as an asynchronous **Python** runtime combining **FastAPI** (for health endpoints, webhook/lifecycle orchestration, and scheduled tasks) with **aiogram v3** for Telegram interaction. **SQLModel** wraps a local **SQLite** database as the single source of truth, while a non-blocking background worker synchronizes newly committed rows to Google Sheets via `gspread`.
+
+<ArchitectureDiagram
+  variant="finance-bot"
+  lang="en"
+  caption="Fig 1. Hybrid local-first pipeline: Gemini API parses voice/text input, SQLite persists immediately, and gspread mirrors rows asynchronously to Google Sheets."
+/>
+
+<CaseCallout label="Architectural Decision — Local SQLite First, Sheets as Async Mirror">
+  Treating local SQLite as the primary datastore guarantees sub-15ms persistence and instant Telegram replies even if Google's API experiences transient timeouts. A background retry task keeps the Google Sheet synchronized cleanly without blocking the user conversation.
+</CaseCallout>
+
+## Implementation Highlights
+
+### 1. Voice-Note Transaction Parsing with Gemini API
+When a user sends a Telegram `.ogg` voice note, `aiogram` streams the audio bytes to the backend and forwards them to Gemini with a strict JSON schema prompt specifying transaction type, integer amount (IDR), normalized category, merchant/note, and confidence flag. Pydantic validates every response before persistence, asking the user for clarification only when ambiguity is detected.
+
+### 2. Hybrid SQLite + Asynchronous `gspread` Sync
+Each validated transaction is written atomically via **SQLModel** with a `sync_status` flag (`pending` → `synced`). A FastAPI background task appends the formatted row to the monthly worksheet in Google Sheets via `gspread` and updates the sync record, allowing safe idempotent retries if network blips occur.
+
+### 3. Proactive 80% & 100% Budget Threshold Alerts
+After every expense commit, a lightweight SQLite aggregate checks the current month's spend against configured per-category budgets. Crossing **80%** triggers a concise heads-up warning inside the confirmation reply; crossing **100%** triggers an explicit cap-exceeded alert with remaining overall balance context.
+
+### 4. Automated Summaries & One-Command `/backup`
+Scheduled jobs deliver clean daily expense digests and weekly category breakdowns directly to Telegram. For peace of mind, an admin-gated `/backup` command performs an online SQLite snapshot and sends the timestamped `.db` file directly into the private Telegram chat. Deployed on a **Linux VPS** under `systemd` for automatic restart resilience.
+
+## Outcome & Screenshots
+
+Transaction logging dropped from a multi-screen app routine to a three-second voice note in Telegram—while preserving clean tabular records in Google Sheets and portable SQLite backups under full user control.
+
+<ScreenshotGrid
+  items={[
+    {
+      src: '/images/works/ai-finance-screen-chat.png',
+      alt: 'CAFI Telegram bot onboarding showing natural text, receipt photo, voice-note logging, and slash commands',
+      caption: '01 / CAFI Telegram onboarding covering multi-item text, receipt photo, voice-note capture, /budget, /export (.xlsx), /sync, /pull, and /backup (.db).',
+      naturalAspect: true,
+    },
+    {
+      src: '/images/works/ai-finance-screen-summary.png',
+      alt: 'CAFI Telegram bot showing Google Sheets sync confirmation, monthly /rekap breakdown, and conversational income query',
+      caption: '02 / Live Google Sheets sync verification, monthly /rekap breakdown, and natural-language Q&A over local SQLite records.',
+      naturalAspect: true,
+    },
+  ]}
+/>

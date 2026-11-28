@@ -1,0 +1,41 @@
+---
+import ChampagneButton from './ChampagneButton.astro';
+import { useTranslations } from '../i18n/utils';
+import type { Locale } from '../i18n/ui';
+import { siteConfig } from '../data/site';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section id="about" class="scroll-mt-8 mx-auto max-w-[1280px] px-4 py-20 sm:px-6 lg:py-28">
+  <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12 items-start">
+    <!-- Left (5 cols) -->
+    <div class="lg:col-span-5">
+      <span class="inline-flex items-center gap-2 rounded-full border border-[#E6E2DA] bg-white px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.14em] text-[#475569]">
+        <span class="h-1.5 w-1.5 rounded-full bg-[#D6B472]"></span>
+        {t.about.eyebrow}
+      </span>
+
+      <h2 class="mt-5 font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-semibold leading-[1.12] tracking-[-0.025em] text-[#0F172A]">
+        {t.about.heading}
+      </h2>
+    </div>
+
+    <!-- Right (7 cols) -->
+    <div class="lg:col-span-7 lg:pt-2">
+      <div class="space-y-5 text-base sm:text-[1.0625rem] leading-[1.8] text-[#475569]">
+        <p>{t.about.paragraphs[0]}</p>
+        <p>{t.about.paragraphs[1]}</p>
+      </div>
+
+      <div class="mt-8">
+        <ChampagneButton href={siteConfig.cvPath} label={t.about.downloadCv} download={true} />
+      </div>
+    </div>
+  </div>
+</section>

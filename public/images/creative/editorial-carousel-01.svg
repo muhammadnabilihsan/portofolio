@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <radialGradient id="c1Glow" cx="75%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#D6B472" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#0B1120" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="800" height="1000" fill="#0B1120" />
+  <rect width="800" height="1000" fill="url(#c1Glow)" />
+  <rect x="44" y="44" width="712" height="912" rx="24" stroke="#FFFFFF" stroke-opacity="0.12" />
+  <text x="86" y="138" fill="#D6B472" font-family="monospace" font-size="16" letter-spacing="3">EDITORIAL CAROUSEL · 01/08</text>
+  <text x="86" y="256" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="64" font-weight="700" letter-spacing="-2">Practical</text>
+  <text x="86" y="328" fill="#D6B472" font-family="system-ui, sans-serif" font-size="64" font-weight="700" letter-spacing="-2">AI Pipelines</text>
+  <text x="86" y="394" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="24">Structured workflows from raw input to storage.</text>
+  <!-- Editorial Flow Diagram -->
+  <rect x="86" y="458" width="628" height="92" rx="16" fill="#131C31" stroke="#D6B472" stroke-opacity="0.4" />
+  <text x="118" y="512" fill="#F8FAFC" font-family="monospace" font-size="20">01  INGEST  →  Voice / Text / Webhook</text>
+  <rect x="86" y="576" width="628" height="92" rx="16" fill="#131C31" stroke="#FFFFFF" stroke-opacity="0.12" />
+  <text x="118" y="630" fill="#CBD5E1" font-family="monospace" font-size="20">02  PARSE   →  Schema-Validated LLM</text>
+  <rect x="86" y="694" width="628" height="92" rx="16" fill="#131C31" stroke="#FFFFFF" stroke-opacity="0.12" />
+  <text x="118" y="748" fill="#CBD5E1" font-family="monospace" font-size="20">03  SYNC    →  Local DB + Sheet Mirror</text>
+  <line x1="86" y1="846" x2="714" y2="846" stroke="#FFFFFF" stroke-opacity="0.12" />
+  <text x="86" y="892" fill="#94A3B8" font-family="monospace" font-size="16">M NABIL IHSAN · DESIGN SYSTEM</text>
+</svg>

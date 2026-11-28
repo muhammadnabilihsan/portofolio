@@ -1,0 +1,98 @@
+---
+slugId: "ai-finance-telegram-bot"
+locale: "id"
+title: "Bot Telegram Keuangan Berbantu AI"
+shortTitle: "Bot Telegram Keuangan AI"
+category: "AI & Otomasi Backend"
+year: "NOV 2026"
+order: 2
+role: "Backend & AI Automation Engineer"
+summary: "Sistem pencatatan keuangan personal tanpa hambatan yang memadukan ekstraksi pesan suara via Gemini API, penyimpanan cepat SQLite lokal, sinkronisasi Google Sheets di latar belakang, serta peringatan anggaran otomatis."
+coverImage: "/images/works/ai-finance-bot-cover.png"
+coverAlt: "Dashboard Keuangan Pribadi CAFI di Google Sheets yang tersinkronisasi otomatis dari bot Telegram"
+techStack:
+  - "Python"
+  - "FastAPI"
+  - "aiogram v3"
+  - "SQLModel"
+  - "Gemini API"
+  - "SQLite"
+  - "Google Sheets (gspread)"
+  - "Linux VPS"
+githubUrl: "https://github.com/muhammadnabilihsan"
+metrics:
+  - label: "Mode Input"
+    value: "Suara & Teks"
+  - label: "Penyimpanan Utama"
+    value: "SQLite Lokal"
+  - label: "Peringatan Budget"
+    value: "80% & 100%"
+  - label: "Lingkungan"
+    value: "Linux VPS"
+---
+
+import ArchitectureDiagram from '../../../components/mdx/ArchitectureDiagram.astro';
+import CaseCallout from '../../../components/mdx/CaseCallout.astro';
+import ScreenshotGrid from '../../../components/mdx/ScreenshotGrid.astro';
+
+## Gambaran Umum & Konteks
+
+Sebagian besar aplikasi pencatat keuangan jarang dipakai secara konsisten bukan karena kurang fitur grafik, melainkan karena hambatan input saat transaksi terjadi. Membuka aplikasi terpisah, memilih kategori, mengetik nominal, dan menunggu sinkronisasi sering kali ditunda hingga transaksi terlupa.
+
+Proyek ini menghilangkan hambatan tersebut langsung di dalam **Telegram**. Pengguna cukup mengirim pesan suara singkat atau teks natural (misalnya, *"Kopi dan makan siang 48rb"*). Layanan backend mengekstrak data transaksi terstruktur menggunakan **Gemini API**, menyimpannya ke **SQLite** lokal dalam hitungan milidetik, langsung membalas konfirmasi di chat, lalu menyinkronkan baris data ke **Google Sheets** secara asinkron.
+
+## Tantangan Utama
+
+- **Input Suara & Bahasa Campuran yang Tidak Terstruktur:** Ucapan sehari-hari dalam Bahasa Indonesia dan Inggris sering mencampur singkatan nominal (*"35rb"*, *"48k"*, *"seratus lima puluh"*) serta deskripsi informal yang sulit ditangani oleh parser regex biasa.
+- **Latensi API Google Sheets:** Menulis langsung ke Google Sheets di jalur utama respons bot menyebabkan jeda terasa lambat dan rentan gagal saat terjadi pembatasan kuota (*rate limit*).
+- **Pencegahan Pengeluaran Berlebih:** Pencatatan pasif belum cukup membantu pengendalian arus kas—pengguna membutuhkan peringatan tepat waktu begitu pengeluaran kategori mendekati batas bulanan.
+- **Kepemilikan Data & Portabilitas di VPS Ringan:** Layanan yang berjalan pada Linux VPS berkapasitas hemat harus ringan di memori sekaligus menyediakan mekanisme cadangan (*backup*) basis data yang mudah diakses.
+
+## Arsitektur Sistem
+
+Layanan berjalan sebagai runtime **Python** asinkron yang memadukan **FastAPI** (untuk manajemen siklus hidup, health check, dan penjadwalan) dengan **aiogram v3** untuk interaksi Telegram. **SQLModel** mengelola **SQLite** lokal sebagai sumber kebenaran utama, sementara *background worker* non-blocking menyalin transaksi baru ke Google Sheets melalui `gspread`.
+
+<ArchitectureDiagram
+  variant="finance-bot"
+  lang="id"
+  caption="Gbr 1. Alur hibrida local-first: Gemini API memproses input suara/teks, SQLite menyimpan secara instan, dan gspread menyalin baris ke Google Sheets di latar belakang."
+/>
+
+<CaseCallout label="Keputusan Arsitektur — SQLite Lokal Utama, Google Sheets sebagai Mirror Asinkron">
+  Menjadikan SQLite lokal sebagai penyimpanan primer menjamin penulisan di bawah 15ms dan balasan Telegram yang instan meskipun API Google mengalami gangguan sesaat. Mekanisme percobaan ulang di latar belakang menjaga spreadsheet tetap sinkron tanpa menghambat percakapan pengguna.
+</CaseCallout>
+
+## Sorotan Implementasi
+
+### 1. Ekstraksi Transaksi Pesan Suara dengan Gemini API
+Saat pengguna mengirim pesan suara `.ogg` di Telegram, `aiogram` mengunduh stream audio dan mengirimkannya ke Gemini dengan skema JSON ketat berisi jenis transaksi, nominal integer (IDR), kategori ternormalisasi, catatan, dan indikator keyakinan. Pydantic memvalidasi hasil sebelum disimpan dan hanya meminta klarifikasi jika data masih ambigu.
+
+### 2. Penyimpanan Hibrida SQLite + Sinkronisasi `gspread` Latar Belakang
+Setiap transaksi tervalidasi disimpan secara atomik melalui **SQLModel** dengan status `sync_status` (`pending` → `synced`). Tugas latar FastAPI kemudian menambahkan baris terformat ke lembar bulanan Google Sheets via `gspread` dan memperbarui status sinkronisasi secara aman dan idempoten.
+
+### 3. Notifikasi Ambang Anggaran 80% & 100%
+Setiap kali pengeluaran dicatat, agregasi ringan pada SQLite mengecek total pengeluaran kategori bulan berjalan terhadap batas anggaran. Saat menyentuh **80%**, bot menyisipkan peringatan dini di pesan konfirmasi; saat mencapai **100%**, bot mengirim peringatan batas terlampaui beserta ringkasan sisa anggaran keseluruhan.
+
+### 4. Ringkasan Terjadwal & Perintah `/backup` Sekali Ketik
+Penjadwal otomatis mengirimkan rekap harian dan ringkasan pengeluaran mingguan langsung ke Telegram. Selain itu, perintah `/backup` yang terlindungi otorisasi admin membuat *online snapshot* berkas SQLite `.db` berstempel waktu dan mengirimkannya langsung ke chat pribadi. Seluruh layanan dijalankan di **Linux VPS** dengan pengawasan `systemd`.
+
+## Hasil & Tangkapan Layar
+
+Pencatatan pengeluaran terpangkas dari rutinitas aplikasi berlapis menjadi pesan suara berdurasi tiga detik di Telegram—dengan buku besar bulanan yang tetap rapi di Google Sheets serta cadangan SQLite portabel yang sepenuhnya berada di kendali pengguna.
+
+<ScreenshotGrid
+  items={[
+    {
+      src: '/images/works/ai-finance-screen-chat.png',
+      alt: 'Antarmuka bot Telegram CAFI menampilkan panduan input teks bebas, foto struk, voice note, dan daftar perintah',
+      caption: '01 / Panduan bot Telegram CAFI mencakup input teks multi-item, foto struk, voice note, serta perintah /budget, /export (.xlsx), /sync, /pull, dan /backup (.db).',
+      naturalAspect: true,
+    },
+    {
+      src: '/images/works/ai-finance-screen-summary.png',
+      alt: 'Antarmuka bot Telegram CAFI menampilkan sinkronisasi Google Sheets, perintah /rekap bulanan, dan tanya jawab transaksi',
+      caption: '02 / Konfirmasi sinkronisasi Google Sheets, ringkasan /rekap bulanan per kategori, serta tanya jawab natural langsung dari database SQLite.',
+      naturalAspect: true,
+    },
+  ]}
+/>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <radialGradient id="c5Glow" cx="50%" cy="42%" r="52%">
+      <stop offset="0%" stop-color="#D6B472" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#0B1120" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="800" height="1000" fill="#0B1120" />
+  <rect width="800" height="1000" fill="url(#c5Glow)" />
+  <!-- Phone Frame representing 9:16 UI motion reel -->
+  <rect x="196" y="96" width="408" height="690" rx="44" fill="#131C31" stroke="#D6B472" stroke-opacity="0.45" stroke-width="2" />
+  <rect x="342" y="120" width="116" height="18" rx="9" fill="#0B1120" />
+  <rect x="228" y="176" width="344" height="118" rx="18" fill="#0B1120" stroke="#FFFFFF" stroke-opacity="0.1" />
+  <text x="252" y="214" fill="#D6B472" font-family="monospace" font-size="13">TELEMETRY STATE · 02</text>
+  <text x="252" y="252" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Live Sync Active</text>
+  <rect x="228" y="316" width="344" height="164" rx="18" fill="#0B1120" stroke="#D6B472" stroke-opacity="0.35" />
+  <path d="M260 440L322 396L382 414L448 356L540 378" stroke="#D6B472" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="448" cy="356" r="8" fill="#D6B472" />
+  <rect x="228" y="502" width="344" height="106" rx="18" fill="#0B1120" stroke="#FFFFFF" stroke-opacity="0.1" />
+  <text x="252" y="544" fill="#34D399" font-family="monospace" font-size="14">● 60fps Programmatic Render</text>
+  <text x="252" y="576" fill="#94A3B8" font-family="monospace" font-size="13">REMOTION · 1080 × 1920</text>
+  <!-- Play Icon -->
+  <circle cx="400" cy="698" r="34" fill="#D6B472" />
+  <polygon points="392,684 416,698 392,712" fill="#0B1120" />
+</svg>

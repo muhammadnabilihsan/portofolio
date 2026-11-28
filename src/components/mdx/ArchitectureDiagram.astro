@@ -1,0 +1,242 @@
+---
+import type { Locale } from '../../i18n/ui';
+
+interface Props {
+  variant: 'ipnu-portal' | 'finance-bot';
+  lang?: Locale;
+  caption?: string;
+}
+
+const { variant, lang = 'en', caption } = Astro.props;
+const isId = lang === 'id';
+---
+
+<figure class="my-8 overflow-hidden rounded-2xl border border-[#E6E2DA] bg-[#0B1120] p-4 sm:p-6 text-[#F8FAFC] shadow-sm">
+  <div class="mb-4 flex items-center justify-between gap-2 border-b border-white/10 pb-3">
+    <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-[#D6B472]">
+      {isId ? 'DIAGRAM ARSITEKTUR SISTEM' : 'SYSTEM ARCHITECTURE DIAGRAM'}
+    </span>
+    <span class="font-mono text-[11px] text-[#94A3B8]">
+      {variant === 'ipnu-portal' ? 'Laravel · Inertia · React · R3F' : 'FastAPI · aiogram v3 · Gemini · SQLite'}
+    </span>
+  </div>
+
+  <div class="w-full overflow-x-auto">
+    {
+      variant === 'ipnu-portal' ? (
+        <svg
+          viewBox="0 0 820 390"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          class="min-w-[640px] w-full h-auto"
+          role="img"
+          aria-label={
+            isId
+              ? 'Diagram arsitektur Portal PW IPNU Sulawesi Selatan'
+              : 'PW IPNU South Sulawesi Portal system architecture diagram'
+          }
+        >
+          <defs>
+            <pattern id="archGrid1" width="20" height="20" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.06)" />
+            </pattern>
+            <marker id="arrowGold1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 1L10 5L0 9V1Z" fill="#D6B472" />
+            </marker>
+            <marker id="arrowSlate1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 1L10 5L0 9V1Z" fill="#64748B" />
+            </marker>
+          </defs>
+
+          <rect width="820" height="390" rx="14" fill="#0B1120" />
+          <rect width="820" height="390" rx="14" fill="url(#archGrid1)" />
+
+          <!-- Column 1: Client Surfaces -->
+          <rect x="24" y="34" width="210" height="114" rx="12" fill="#131C31" stroke="#D6B472" stroke-opacity="0.45" />
+          <text x="42" y="58" fill="#D6B472" font-family="JetBrains Mono, monospace" font-size="10">PUBLIC WEB SURFACE</text>
+          <text x="42" y="80" fill="#F8FAFC" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600">
+            {isId ? 'Portal Publik & Peta 3D' : 'Public Portal & 3D Map'}
+          </text>
+          <text x="42" y="101" fill="#94A3B8" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">React + TypeScript + Inertia</text>
+          <text x="42" y="119" fill="#94A3B8" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">React Three Fiber (24 Regencies)</text>
+
+          <rect x="24" y="182" width="210" height="114" rx="12" fill="#131C31" stroke="rgba(255,255,255,0.16)" />
+          <text x="42" y="206" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">OPERATIONS CONSOLE</text>
+          <text x="42" y="228" fill="#F8FAFC" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600">FilamentPHP Admin</text>
+          <text x="42" y="249" fill="#94A3B8" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">
+            {isId ? 'Verifikasi Kader & Manajemen SP' : 'Member Verification & SP Control'}
+          </text>
+          <text x="42" y="267" fill="#94A3B8" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">
+            {isId ? 'Akses Berbasis Peran Cabang' : 'Branch Role-Based Access'}
+          </text>
+
+          <!-- Arrows Col 1 -> Col 2 -->
+          <path d="M234 91H298" stroke="#D6B472" stroke-width="1.5" marker-end="url(#arrowGold1)" />
+          <path d="M234 239H298" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrowSlate1)" />
+
+          <!-- Column 2: Laravel Monolith Core -->
+          <rect x="306" y="34" width="234" height="262" rx="14" fill="#131C31" stroke="#D6B472" stroke-opacity="0.55" />
+          <text x="326" y="60" fill="#D6B472" font-family="JetBrains Mono, monospace" font-size="10">APPLICATION CORE</text>
+          <text x="326" y="83" fill="#F8FAFC" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="600">Laravel Backend Services</text>
+
+          <rect x="326" y="102" width="194" height="46" rx="8" fill="#0B1120" stroke="rgba(255,255,255,0.12)" />
+          <text x="340" y="122" fill="#F8FAFC" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">
+            {isId ? 'Database Anggota' : 'Member Database'}
+          </text>
+          <text x="340" y="138" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">
+            {isId ? 'Pendataan · Verifikasi 2 Tahap' : 'Intake · 2-Stage Verification'}
+          </text>
+
+          <rect x="326" y="160" width="194" height="46" rx="8" fill="#0B1120" stroke="rgba(255,255,255,0.12)" />
+          <text x="340" y="180" fill="#F8FAFC" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">
+            {isId ? 'Arsip & Berita Daerah' : 'Archive & Regional CMS'}
+          </text>
+          <text x="340" y="196" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">PDF Indexing · Editorial</text>
+
+          <rect x="326" y="218" width="194" height="54" rx="8" fill="#0B1120" stroke="rgba(255,255,255,0.12)" />
+          <text x="340" y="238" fill="#F8FAFC" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">
+            {isId ? 'Agregasi Demografi' : 'Demographic Aggregation'}
+          </text>
+          <text x="340" y="255" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">Cached GeoJSON / Branch Metrics</text>
+
+          <!-- Arrows Col 2 -> Col 3 -->
+          <path d="M540 112H600" stroke="#D6B472" stroke-width="1.5" marker-end="url(#arrowGold1)" />
+          <path d="M540 226H600" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrowSlate1)" />
+
+          <!-- Column 3: Data & Infra -->
+          <rect x="608" y="34" width="188" height="114" rx="12" fill="#131C31" stroke="rgba(255,255,255,0.16)" />
+          <text x="626" y="58" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">PERSISTENCE</text>
+          <text x="626" y="80" fill="#F8FAFC" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600">MySQL + Storage</text>
+          <text x="626" y="101" fill="#94A3B8" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">
+            {isId ? 'Data Anggota & Cabang' : 'Member & Branch Tables'}
+          </text>
+          <text x="626" y="119" fill="#94A3B8" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">
+            {isId ? 'Dokumen SK & Media' : 'Signed Docs & Assets'}
+          </text>
+
+          <rect x="608" y="182" width="188" height="114" rx="12" fill="#131C31" stroke="rgba(255,255,255,0.16)" />
+          <text x="626" y="206" fill="#D6B472" font-family="JetBrains Mono, monospace" font-size="10">PRODUCTION HOST</text>
+          <text x="626" y="228" fill="#F8FAFC" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600">IDCloudHost</text>
+          <text x="626" y="249" fill="#94A3B8" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">HTTPS · Queue Worker</text>
+          <text x="626" y="267" fill="#94A3B8" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Vite Bundle · Asset Cache</text>
+
+          <!-- Bottom Bar -->
+          <rect x="24" y="324" width="772" height="42" rx="10" fill="#131C31" fill-opacity="0.7" stroke="rgba(255,255,255,0.08)" />
+          <text x="410" y="349" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">
+            {isId
+              ? 'ALUR TERPADU: PENDATAAN KADER → VERIFIKASI 2 TAHAP → DATABASE ANGGOTA → PETA 3D SULAWESI SELATAN'
+              : 'UNIFIED PIPELINE: MEMBER INTAKE → 2-STAGE VERIFICATION → MEMBER DATABASE → 3D SOUTH SULAWESI MAP'}
+          </text>
+        </svg>
+      ) : (
+        <svg
+          viewBox="0 0 820 400"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          class="min-w-[640px] w-full h-auto"
+          role="img"
+          aria-label={
+            isId
+              ? 'Diagram arsitektur Bot Telegram Keuangan Berbantu AI'
+              : 'AI-Assisted Finance Telegram Bot system architecture diagram'
+          }
+        >
+          <defs>
+            <pattern id="archGrid2" width="20" height="20" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.06)" />
+            </pattern>
+            <marker id="arrowGold2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 1L10 5L0 9V1Z" fill="#D6B472" />
+            </marker>
+            <marker id="arrowSlate2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 1L10 5L0 9V1Z" fill="#64748B" />
+            </marker>
+          </defs>
+
+          <rect width="820" height="400" rx="14" fill="#0B1120" />
+          <rect width="820" height="400" rx="14" fill="url(#archGrid2)" />
+
+          <!-- Column 1: Telegram Input -->
+          <rect x="24" y="42" width="184" height="122" rx="12" fill="#131C31" stroke="#D6B472" stroke-opacity="0.45" />
+          <text x="40" y="66" fill="#D6B472" font-family="JetBrains Mono, monospace" font-size="10">USER INTERFACE</text>
+          <text x="40" y="88" fill="#F8FAFC" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600">Telegram Bot</text>
+          <text x="40" y="109" fill="#94A3B8" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">
+            {isId ? 'Pesan Suara (.ogg) & Teks' : 'Voice Notes (.ogg) & Text'}
+          </text>
+          <text x="40" y="128" fill="#94A3B8" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">/summary · /budget · /backup</text>
+
+          <rect x="24" y="198" width="184" height="104" rx="12" fill="#131C31" stroke="rgba(255,255,255,0.16)" />
+          <text x="40" y="222" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">AI EXTRACTION</text>
+          <text x="40" y="244" fill="#F8FAFC" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600">Gemini API</text>
+          <text x="40" y="264" fill="#94A3B8" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">
+            {isId ? 'Audio → JSON Transaksi' : 'Audio → Structured JSON'}
+          </text>
+          <text x="40" y="282" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">amount · category · note</text>
+
+          <!-- Arrows Col 1 -> Col 2 -->
+          <path d="M208 103H272" stroke="#D6B472" stroke-width="1.5" marker-end="url(#arrowGold2)" />
+          <path d="M272 250H216" stroke="#D6B472" stroke-width="1.5" marker-end="url(#arrowGold2)" />
+          <path d="M208 266H272" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrowSlate2)" />
+
+          <!-- Column 2: FastAPI + aiogram v3 on Linux VPS -->
+          <rect x="280" y="42" width="256" height="260" rx="14" fill="#131C31" stroke="#D6B472" stroke-opacity="0.55" />
+          <text x="298" y="66" fill="#D6B472" font-family="JetBrains Mono, monospace" font-size="10">LINUX VPS · ASYNC RUNTIME</text>
+          <text x="298" y="88" fill="#F8FAFC" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="600">FastAPI + aiogram v3</text>
+
+          <rect x="298" y="106" width="220" height="48" rx="8" fill="#0B1120" stroke="rgba(255,255,255,0.12)" />
+          <text x="312" y="126" fill="#F8FAFC" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">
+            {isId ? 'Validasi & Persistensi Cepat' : 'Fast Local Write Pipeline'}
+          </text>
+          <text x="312" y="143" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">SQLModel · Pydantic Schema</text>
+
+          <rect x="298" y="166" width="220" height="48" rx="8" fill="#0B1120" stroke="rgba(255,255,255,0.12)" />
+          <text x="312" y="186" fill="#F8FAFC" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">
+            {isId ? 'Penjaga Ambang Anggaran' : 'Budget Guard & Alerts'}
+          </text>
+          <text x="312" y="203" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">80% Warning · 100% Cap Alert</text>
+
+          <rect x="298" y="226" width="220" height="58" rx="8" fill="#0B1120" stroke="rgba(255,255,255,0.12)" />
+          <text x="312" y="246" fill="#F8FAFC" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">
+            {isId ? 'Penjadwal & Worker Latar' : 'Scheduler & Async Sync'}
+          </text>
+          <text x="312" y="263" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">Daily/Weekly Digest · Retry Queue</text>
+
+          <!-- Arrows Col 2 -> Col 3 -->
+          <path d="M536 122H598" stroke="#D6B472" stroke-width="1.5" marker-end="url(#arrowGold2)" />
+          <path d="M536 242H598" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrowSlate2)" />
+
+          <!-- Column 3: Hybrid Storage -->
+          <rect x="606" y="42" width="190" height="122" rx="12" fill="#131C31" stroke="#D6B472" stroke-opacity="0.4" />
+          <text x="624" y="66" fill="#D6B472" font-family="JetBrains Mono, monospace" font-size="10">PRIMARY STORE</text>
+          <text x="624" y="88" fill="#F8FAFC" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600">Local SQLite</text>
+          <text x="624" y="109" fill="#94A3B8" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">
+            {isId ? 'Tulis <15ms & Sumber Utama' : '<15ms Writes · Source of Truth'}
+          </text>
+          <text x="624" y="128" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">/backup → Telegram File</text>
+
+          <rect x="606" y="198" width="190" height="104" rx="12" fill="#131C31" stroke="rgba(255,255,255,0.16)" />
+          <text x="624" y="222" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">ASYNC MIRROR</text>
+          <text x="624" y="244" fill="#F8FAFC" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600">Google Sheets</text>
+          <text x="624" y="264" fill="#94A3B8" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">
+            {isId ? 'Sinkronisasi gspread Latar' : 'Background gspread Sync'}
+          </text>
+          <text x="624" y="282" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">Monthly Ledger & Charts</text>
+
+          <!-- Bottom Bar -->
+          <rect x="24" y="334" width="772" height="42" rx="10" fill="#131C31" fill-opacity="0.7" stroke="rgba(255,255,255,0.08)" />
+          <text x="410" y="359" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">
+            {isId
+              ? 'RESPON INSTAN: SIMPAN KE SQLITE DAHULU → BALAS USER → SINKRON GOOGLE SHEETS DI LATAR BELAKANG'
+              : 'LOW-LATENCY LOOP: WRITE TO SQLITE FIRST → REPLY INSTANTLY → MIRROR TO GOOGLE SHEETS ASYNCHRONOUSLY'}
+          </text>
+        </svg>
+      )
+    }
+  </div>
+
+  {caption && (
+    <figcaption class="mt-4 font-mono text-xs text-[#94A3B8]">
+      {caption}
+    </figcaption>
+  )}
+</figure>

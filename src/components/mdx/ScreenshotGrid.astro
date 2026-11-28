@@ -1,0 +1,47 @@
+---
+interface ScreenshotItem {
+  src: string;
+  alt: string;
+  caption: string;
+  wide?: boolean;
+  naturalAspect?: boolean;
+}
+
+interface Props {
+  items: ScreenshotItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="my-8 grid grid-cols-1 gap-5 sm:grid-cols-2 items-start">
+  {
+    items.map((item) => (
+      <figure
+        class={`overflow-hidden rounded-2xl border border-[#E6E2DA] bg-white shadow-sm ${
+          item.wide ? 'sm:col-span-2' : ''
+        }`}
+      >
+        <div
+          class={`overflow-hidden bg-[#0B1120] ${
+            item.naturalAspect ? '' : 'aspect-[16/10]'
+          }`}
+        >
+          <img
+            src={item.src}
+            alt={item.alt}
+            loading="lazy"
+            class={
+              item.naturalAspect
+                ? 'block h-auto w-full'
+                : 'h-full w-full object-cover object-top'
+            }
+          />
+        </div>
+        <figcaption class="border-t border-[#E6E2DA] px-4 py-3 font-mono text-xs text-[#475569]">
+          {item.caption}
+        </figcaption>
+      </figure>
+    ))
+  }
+</div>

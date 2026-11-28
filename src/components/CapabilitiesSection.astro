@@ -1,0 +1,146 @@
+---
+import { useTranslations } from '../i18n/utils';
+import type { Locale } from '../i18n/ui';
+import { siteConfig } from '../data/site';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const marqueeItems = [...siteConfig.techStack, ...siteConfig.techStack];
+---
+
+<section id="capabilities" class="scroll-mt-8 mx-auto max-w-[1280px] px-4 sm:px-6">
+  <div class="rounded-[24px] md:rounded-[32px] bg-[#0B1120] text-[#F8FAFC] border border-white/[0.08] px-5 py-14 sm:px-8 sm:py-16 lg:px-10 lg:py-20">
+    <!-- Header Split -->
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-7">
+        <span class="inline-flex items-center gap-2 rounded-full border border-[#D6B472]/30 bg-[#D6B472]/10 px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.14em] text-[#D6B472]">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#D6B472]"></span>
+          {t.capabilities.eyebrow}
+        </span>
+        <h2 class="mt-5 font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-semibold leading-[1.1] tracking-[-0.025em] text-[#F8FAFC]">
+          {t.capabilities.heading}
+        </h2>
+      </div>
+      <div class="lg:col-span-5 lg:pb-1">
+        <p class="text-sm sm:text-base leading-relaxed text-[#94A3B8] lg:text-right">
+          {t.capabilities.subtitle}
+        </p>
+      </div>
+    </div>
+
+    <!-- 4 Service Cards -->
+    <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+      {
+        t.capabilities.cards.map((card) => {
+          const isFeatured = Boolean(card.featured);
+          return (
+            <article
+              class={`group flex flex-col justify-between rounded-2xl p-6 transition-all duration-300 ${
+                isFeatured
+                  ? 'bg-[#131C31] text-[#F8FAFC] border border-[#D6B472]/40 shadow-[0_16px_40px_rgba(0,0,0,0.28)] hover:border-[#D6B472]/70'
+                  : 'bg-[#F8F7F4] text-[#0F172A] border border-[#E6E2DA] hover:-translate-y-0.5 hover:shadow-lg'
+              }`}
+            >
+              <div>
+                <span
+                  class={`inline-flex items-center rounded-full px-3 py-1 font-mono text-[10px] font-medium tracking-[0.14em] ${
+                    isFeatured
+                      ? 'bg-[#D6B472]/15 text-[#D6B472] border border-[#D6B472]/30'
+                      : 'bg-white text-[#475569] border border-[#E6E2DA]'
+                  }`}
+                >
+                  {card.eyebrow}
+                </span>
+
+                <h3
+                  class={`mt-5 font-display text-xl font-semibold leading-snug tracking-[-0.015em] ${
+                    isFeatured ? 'text-[#F8FAFC]' : 'text-[#0F172A]'
+                  }`}
+                >
+                  {card.title}
+                </h3>
+
+                <p
+                  class={`mt-2.5 text-sm leading-relaxed ${
+                    isFeatured ? 'text-[#94A3B8]' : 'text-[#475569]'
+                  }`}
+                >
+                  {card.description}
+                </p>
+
+                <ul class="mt-5 space-y-2.5 border-t pt-4 text-xs sm:text-[13px] leading-snug border-current/10">
+                  {card.deliverables.map((item) => (
+                    <li class="flex items-start gap-2.5">
+                      <span
+                        class={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${
+                          isFeatured ? 'bg-[#D6B472]' : 'bg-[#0B1120]'
+                        }`}
+                        aria-hidden="true"
+                      />
+                      <span class={isFeatured ? 'text-[#CBD5E1]' : 'text-[#334155]'}>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="mt-7 flex justify-end">
+                <a
+                  href="#contact"
+                  aria-label={`${card.title} — ${t.nav.cta}`}
+                  class={`inline-flex h-9 w-9 items-center justify-center rounded-full transition-all duration-200 ${
+                    isFeatured
+                      ? 'bg-[#D6B472] text-[#0B1120] group-hover:bg-[#E5C78C]'
+                      : 'bg-[#0B1120] text-[#F8F7F4] group-hover:bg-[#D6B472] group-hover:text-[#0B1120]'
+                  }`}
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  >
+                    <path d="M7 7h10v10"></path>
+                    <path d="M7 17 17 7"></path>
+                  </svg>
+                </a>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+
+    <!-- Tech Stack & Software Strip -->
+    <div class="mt-12 border-t border-white/10 pt-8">
+      <p class="font-mono text-[11px] font-medium tracking-[0.14em] text-[#94A3B8]">
+        {t.capabilities.stackLabel}
+      </p>
+
+      <div class="relative mt-4 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+        <div class="animate-marquee gap-3 py-1">
+          {
+            marqueeItems.map((tech, index) => (
+              <span
+                aria-hidden={index >= siteConfig.techStack.length ? 'true' : undefined}
+                class="inline-flex shrink-0 items-center rounded-full border border-white/10 bg-[#131C31]/80 px-4 py-2 font-mono text-xs text-[#94A3B8] transition-colors duration-200 hover:border-[#D6B472]/55 hover:text-[#D6B472]"
+              >
+                {tech}
+              </span>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,104 @@
+---
+slugId: "pw-ipnu-sulsel-portal"
+locale: "en"
+title: "PW IPNU Sulawesi Selatan Organizational Portal"
+shortTitle: "PW IPNU Sulsel Portal"
+category: "Fullstack & 3D Web"
+year: "NOV 2026"
+order: 1
+role: "Lead Fullstack Engineer & UI Designer"
+summary: "A provincial organizational web ecosystem unifying an integrated member database with two-stage verification, Surat Pengesahan (SP) monitoring, Press Bureau publishing, and an interactive 3D demographic map of South Sulawesi."
+coverImage: "/images/works/pw-ipnu-sulsel-cover.png"
+coverAlt: "PW IPNU Sulawesi Selatan Official Information System and Cadre Portal landing page"
+techStack:
+  - "Laravel"
+  - "Inertia.js"
+  - "React"
+  - "TypeScript"
+  - "FilamentPHP"
+  - "React Three Fiber"
+  - "Tailwind CSS"
+  - "MySQL"
+  - "IDCloudHost"
+liveUrl: "https://pwipnusulsel.or.id"
+githubUrl: "https://github.com/muhammadnabilihsan"
+metrics:
+  - label: "Coverage"
+    value: "24 Regencies"
+  - label: "Admin Console"
+    value: "FilamentPHP"
+  - label: "3D Visualization"
+    value: "React Three Fiber"
+  - label: "Deployment"
+    value: "IDCloudHost"
+---
+
+import ArchitectureDiagram from '../../../components/mdx/ArchitectureDiagram.astro';
+import CaseCallout from '../../../components/mdx/CaseCallout.astro';
+import ScreenshotGrid from '../../../components/mdx/ScreenshotGrid.astro';
+
+## Overview & Context
+
+PW IPNU Sulawesi Selatan coordinates student branch operations across 24 regencies and municipalities in South Sulawesi. Prior to this platform, public announcements, branch leadership rosters, decree letters (*SK*), and membership registration records were scattered across separate chat groups, Google Drive folders, and static spreadsheets.
+
+The objective was to consolidate public communication and internal secretariat workflows into a single maintainable web application. Beyond serving as an editorial and document portal, the platform introduces a centralized **Member Database** with two-stage verification (PC branch validation followed by PW provincial authorization) and an interactive 3D demographic map that allows regional coordinators to monitor branch activity and Surat Pengesahan (SP) status at a glance.
+
+## Key Challenges
+
+- **Fragmented Membership & Archiving Workflows:** Branch administrators needed a reliable way to submit member records and official documents without creating duplicate entries or losing verification history.
+- **Role Separation Across Provincial and Branch Levels:** Provincial secretariat staff require full approval and publishing authority, while branch operators should only inspect or update records within their assigned territory.
+- **Smooth 3D Visualization on Mid-Range Devices:** Rendering an interactive regional map of South Sulawesi inside a content-heavy portal required disciplined geometry budgeting so mobile and laptop browsers remain responsive without heavy GPU overhead.
+- **Single-Deploy Maintainability:** Because the organization's technical team is lean, the stack needed to avoid unnecessary microservice complexity while still offering a modern, type-safe frontend experience.
+
+## System Architecture
+
+To balance developer ergonomics with straightforward deployment on **IDCloudHost**, the platform uses a monolithic **Laravel** core paired with two distinct presentation surfaces: an **Inertia.js + React + TypeScript** public frontend and a dedicated **FilamentPHP** administrative panel.
+
+<ArchitectureDiagram
+  variant="ipnu-portal"
+  lang="en"
+  caption="Fig 1. Unified Laravel architecture serving both the Inertia/React public portal (including the R3F 3D map) and the FilamentPHP secretariat console."
+/>
+
+<CaseCallout label="Architectural Decision — Monolith over Split API">
+  Pairing Laravel with Inertia.js eliminated the overhead of maintaining separate authentication tokens, CORS rules, and duplicated validation schemas. Shared server-side routing kept page transitions snappy while TypeScript interfaces ensured predictable payloads for both forms and 3D map telemetry.
+</CaseCallout>
+
+## Implementation Highlights
+
+### 1. Centralized Member Database & Two-Stage Verification
+Members submit registration profiles through a validated Inertia intake form. Records enter a structured two-stage verification pipeline inside FilamentPHP—first reviewed at the branch (*PC*) level, then authorized by the provincial (*PW*) secretariat—keeping the centralized member database clean, deduplicated, and auditable across all 24 regencies.
+
+### 2. Document Archiving & Indexed Search
+Official decrees, organizational guidelines, and meeting records are stored with structured metadata (document number, period, category, and branch reference). Secretariat staff upload PDFs directly through FilamentPHP resources, while authorized visitors filter and download public archives from the main portal.
+
+### 3. Interactive 3D Demographic Map (React Three Fiber)
+Regional demographic metrics across South Sulawesi's 24 regencies are aggregated and cached on the Laravel backend, then passed cleanly to a lazy-loaded **React Three Fiber** canvas. Hovering or selecting a regency mesh elevates the region smoothly and updates an adjacent telemetry panel showing active branch counts and member totals—with a clean 2D fallback list for keyboard navigation and low-power devices.
+
+### 4. Production Hardening on IDCloudHost
+Assets are bundled via Vite with code-splitting applied specifically to the Three.js and React Three Fiber chunks so initial landing pages stay lightweight. Database queries powering the regional map and public news feeds use indexed foreign keys and short-TTL response caching.
+
+## Outcome & Screenshots
+
+The deployed portal gives PW IPNU Sulawesi Selatan a central, durable operational home—replacing ad-hoc document sharing with an auditable digital registry and giving leadership an immediate visual view of provincial presence.
+
+<ScreenshotGrid
+  items={[
+    {
+      src: '/images/works/pw-ipnu-screen-map.png',
+      alt: 'Interactive 3D geospatial demographic map of 24 South Sulawesi branches with SP status color coding',
+      caption: '01 / Interactive 3D South Sulawesi demographic map tracking Surat Pengesahan (SP) validity and branch telemetry across 24 regencies.',
+      wide: true,
+    },
+    {
+      src: '/images/works/pw-ipnu-screen-admin.png',
+      alt: 'FilamentPHP branch admin dashboard for PC IPNU Makassar showing two-stage verification and SP status',
+      caption: '02 / Role-based FilamentPHP branch console for two-stage member verification, SP status, and organizational structure.',
+    },
+    {
+      src: '/images/works/pw-ipnu-screen-berita.png',
+      alt: 'Press Bureau editorial portal displaying categorized news, press releases, and cadre opinion articles',
+      caption: '03 / Press Bureau editorial portal with categorized news, press releases, and opinion publishing.',
+    },
+  ]}
+/>
