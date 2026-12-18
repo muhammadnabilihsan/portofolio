@@ -4,11 +4,11 @@ import mdx from '@astrojs/mdx';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://nabilihsan.dev',
+  site: 'https://nabilihsan.my.id',
   integrations: [react(), mdx()],
   i18n: {
-    defaultLocale: 'en',
-    locales: ['en', 'id'],
+    defaultLocale: 'id',
+    locales: ['id', 'en'],
     routing: {
       prefixDefaultLocale: false,
     },

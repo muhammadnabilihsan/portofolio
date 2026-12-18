@@ -1,48 +1,37 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Clash Display", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-
-  --color-navy-950: #0b1120;
-  --color-navy-900: #131c31;
-  --color-oat-50: #f8f7f4;
-  --color-oat-200: #e6e2da;
-  --color-champagne: #d6b472;
-  --color-champagne-hover: #e5c78c;
 }
 
 :root {
-  --surface-dark: #0b1120;
-  --card-dark: #131c31;
-  --border-dark: rgba(255, 255, 255, 0.08);
-  --surface-light: #f8f7f4;
-  --card-light: #ffffff;
-  --border-light: #e6e2da;
-  --accent-gold: #d6b472;
-  --accent-gold-hover: #e5c78c;
-  --accent-ink: #0b1120;
-  --text-dark-primary: #f8fafc;
-  --text-dark-secondary: #94a3b8;
-  --text-light-primary: #0f172a;
-  --text-light-secondary: #475569;
-  --gallery-glow: 0 0 36px -8px rgba(214, 180, 114, 0.24);
+  --surface-page: #ffffff;
+  --surface-subtle: #fafafa;
+  --surface-muted: #f4f4f5;
+  --border-subtle: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --ink-primary: #0f172a;
+  --ink-secondary: #475569;
+  --ink-muted: #64748b;
+  --accent: #0f172a;
+  --accent-hover: #1e293b;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--surface-light);
-    color: var(--text-light-primary);
+    background-color: var(--surface-page);
+    color: var(--ink-primary);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    background-color: var(--surface-light);
-    color: var(--text-light-primary);
+    background-color: var(--surface-page);
+    color: var(--ink-primary);
     overflow-x: clip;
   }
 
@@ -50,86 +39,39 @@
   h2,
   h3,
   h4 {
-    font-family: var(--font-display);
+    font-family: var(--font-sans);
+    letter-spacing: -0.02em;
   }
 
   ::selection {
-    background-color: rgba(214, 180, 114, 0.3);
-    color: #0b1120;
+    background-color: #e2e8f0;
+    color: #0f172a;
   }
-}
-
-/* Subtle dot-grid texture for hero dark bento container */
-.bg-dot-grid {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-/* Portrait bottom fade resting flush on proof strip */
-.portrait-fade-mask {
-  -webkit-mask-image: linear-gradient(to bottom, #000000 84%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000000 84%, transparent 100%);
-}
-
-/* Gallery ambient hover glow */
-.gallery-card-glow {
-  transition: border-color 300ms ease, box-shadow 300ms ease, transform 300ms ease;
-}
-
-.gallery-card-glow:hover {
-  border-color: rgba(214, 180, 114, 0.5);
-  box-shadow: var(--gallery-glow);
-}
-
-/* Subtle horizontal marquee for tech stack strip */
-@keyframes marquee-scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee-scroll 38s linear infinite;
-}
-
-.animate-marquee:hover {
-  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .animate-marquee {
-    animation: none;
-    flex-wrap: wrap;
-    width: auto;
-  }
 }
 
-/* MDX Case Study Editorial Prose */
+/* MDX Case Study Clean Editorial Prose */
 .case-study-prose {
-  color: var(--text-light-secondary);
+  color: var(--ink-secondary);
   font-size: 1.035rem;
   line-height: 1.8;
 }
 
 .case-study-prose h2 {
-  font-family: var(--font-display);
-  color: var(--text-light-primary);
-  font-size: clamp(1.5rem, 2.5vw, 2rem);
-  font-weight: 600;
+  color: var(--ink-primary);
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  font-weight: 700;
   letter-spacing: -0.02em;
-  line-height: 1.2;
-  margin-top: 3.25rem;
-  margin-bottom: 1.125rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--border-light);
+  line-height: 1.25;
+  margin-top: 3rem;
+  margin-bottom: 1rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--border-subtle);
 }
 
 .case-study-prose > h2:first-child {
@@ -139,28 +81,27 @@
 }
 
 .case-study-prose h3 {
-  font-family: var(--font-display);
-  color: var(--text-light-primary);
-  font-size: 1.25rem;
+  color: var(--ink-primary);
+  font-size: 1.15rem;
   font-weight: 600;
   letter-spacing: -0.015em;
-  margin-top: 2rem;
-  margin-bottom: 0.75rem;
+  margin-top: 1.85rem;
+  margin-bottom: 0.65rem;
 }
 
 .case-study-prose p {
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.2rem;
 }
 
 .case-study-prose strong {
-  color: var(--text-light-primary);
+  color: var(--ink-primary);
   font-weight: 600;
 }
 
 .case-study-prose ul,
 .case-study-prose ol {
-  margin-top: 0.75rem;
-  margin-bottom: 1.5rem;
+  margin-top: 0.65rem;
+  margin-bottom: 1.4rem;
   padding-left: 1.25rem;
 }
 
@@ -173,42 +114,41 @@
 }
 
 .case-study-prose li {
-  margin-bottom: 0.6rem;
-  padding-left: 0.25rem;
+  margin-bottom: 0.55rem;
+  padding-left: 0.2rem;
 }
 
 .case-study-prose li::marker {
-  color: #9e7f42;
+  color: #94a3b8;
 }
 
 .case-study-prose code:not(pre code) {
   font-family: var(--font-mono);
   font-size: 0.85em;
-  background-color: #efece5;
+  background-color: #f4f4f5;
   color: #0f172a;
   padding: 0.15rem 0.4rem;
   border-radius: 0.375rem;
-  border: 1px solid #e6e2da;
+  border: 1px solid #e4e4e7;
 }
 
 .case-study-prose pre {
-  background-color: #0b1120;
+  background-color: #0f172a;
   color: #f8fafc;
-  border-radius: 1rem;
+  border-radius: 0.875rem;
   padding: 1.25rem 1.5rem;
   overflow-x: auto;
-  margin: 1.75rem 0;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin: 1.5rem 0;
   font-family: var(--font-mono);
   font-size: 0.875rem;
   line-height: 1.65;
 }
 
 .case-study-prose blockquote {
-  border-left: 3px solid var(--accent-gold);
-  background-color: #ffffff;
+  border-left: 3px solid #0f172a;
+  background-color: #fafafa;
   padding: 1rem 1.25rem;
   border-radius: 0 0.75rem 0.75rem 0;
-  margin: 1.75rem 0;
-  color: var(--text-light-primary);
+  margin: 1.5rem 0;
+  color: var(--ink-primary);
 }

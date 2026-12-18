@@ -12,29 +12,34 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
 
-<section id="about" class="scroll-mt-8 mx-auto max-w-[1280px] px-4 py-20 sm:px-6 lg:py-28">
-  <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12 items-start">
-    <!-- Left (5 cols) -->
-    <div class="lg:col-span-5">
-      <span class="inline-flex items-center gap-2 rounded-full border border-[#E6E2DA] bg-white px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.14em] text-[#475569]">
-        <span class="h-1.5 w-1.5 rounded-full bg-[#D6B472]"></span>
-        {t.about.eyebrow}
-      </span>
-
-      <h2 class="mt-5 font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-semibold leading-[1.12] tracking-[-0.025em] text-[#0F172A]">
-        {t.about.heading}
-      </h2>
-    </div>
-
-    <!-- Right (7 cols) -->
-    <div class="lg:col-span-7 lg:pt-2">
-      <div class="space-y-5 text-base sm:text-[1.0625rem] leading-[1.8] text-[#475569]">
-        <p>{t.about.paragraphs[0]}</p>
-        <p>{t.about.paragraphs[1]}</p>
+<section id="about" class="scroll-mt-16 border-y border-zinc-200/80 bg-[#FAFAFA]">
+  <div class="mx-auto max-w-5xl px-5 py-16 sm:px-6 sm:py-20">
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12 items-start">
+      <!-- Left (4 cols) -->
+      <div class="lg:col-span-4">
+        <p class="font-mono text-xs font-medium uppercase tracking-[0.12em] text-slate-500">
+          {t.about.eyebrow}
+        </p>
+        <h2 class="mt-2.5 text-2xl sm:text-3xl font-bold leading-tight tracking-[-0.02em] text-[#0F172A]">
+          {t.about.heading}
+        </h2>
       </div>
 
-      <div class="mt-8">
-        <ChampagneButton href={siteConfig.cvPath} label={t.about.downloadCv} download={true} />
+      <!-- Right (8 cols) -->
+      <div class="lg:col-span-8">
+        <div class="space-y-4 text-base leading-7 text-slate-600">
+          <p>{t.about.paragraphs[0]}</p>
+          <p>{t.about.paragraphs[1]}</p>
+        </div>
+
+        <div class="mt-7">
+          <ChampagneButton
+            href={siteConfig.cvPath}
+            label={t.about.downloadCv}
+            download={true}
+            variant="secondary"
+          />
+        </div>
       </div>
     </div>
   </div>

@@ -1,10 +1,11 @@
 import type { Locale } from '../i18n/ui';
 
-export type CreativeCategory = 'graphic' | 'motion';
+export type CreativeCategory = 'graphic' | 'video';
 
 export interface CreativeItem {
   id: string;
   category: CreativeCategory;
+  badge: Record<Locale, string>;
   year: string;
   imageSrc: string;
   videoSrc?: string;
@@ -16,119 +17,95 @@ export interface CreativeItem {
 
 export const creativeItems: CreativeItem[] = [
   {
-    id: 'editorial-ai-systems-carousel',
+    id: 'masjid-alkautsar-cltc',
     category: 'graphic',
+    badge: {
+      id: 'DESAIN',
+      en: 'DESIGN',
+    },
     year: '2026',
-    imageSrc: '/images/creative/editorial-carousel-01.svg',
-    tools: ['Adobe Illustrator', 'Adobe Photoshop'],
+    imageSrc: '/images/creative/masjid-alkautsar-cltc.webp',
+    tools: ['Canva', 'Adobe Photoshop'],
     title: {
-      en: 'Applied AI Workflow Editorial',
-      id: 'Editorial Alur Kerja AI Terapan',
+      id: 'Masjid Al-Kautsar CLTC — Desain Konten Ramadhan',
+      en: 'Masjid Al-Kautsar CLTC — Ramadan Social Design',
     },
     subtitle: {
-      en: 'Editorial Carousel · 8 Slides',
-      id: 'Carousel Editorial · 8 Slide',
+      id: '@masjid_alkautsar_cltc · Instagram',
+      en: '@masjid_alkautsar_cltc · Instagram',
     },
     rationale: {
-      en: 'Designed to break down LLM automation pipelines into calm, scannable visual cards for technical and non-technical readers alike. A strict 12-column grid with restrained gold accents guides eye movement across diagrams without visual noise.',
-      id: 'Dirancang untuk memecah alur otomasi LLM menjadi kartu visual yang tenang dan mudah dipindai bagi pembaca teknis maupun umum. Grid 12 kolom dengan aksen emas terkendali mengarahkan fokus pembaca pada diagram tanpa gangguan visual.',
+      id: 'Mengerjakan desain poster kajian, pengumuman khatib Idul Fitri, dan dokumentasi doorprize Ramadhan untuk Masjid Al-Kautsar CitraLand Tallasa City Makassar. Warna emas dan hijau dijaga tetap seragam supaya setiap postingan mudah dikenali jamaah di feed Instagram.',
+      en: 'Designed event flyers, Eid announcements, and Ramadan doorprize recaps for Masjid Al-Kautsar CitraLand Tallasa City Makassar. Consistent gold and green accents kept daily posts easy to recognize across the Instagram feed.',
     },
   },
   {
-    id: 'remotion-kinetic-type',
-    category: 'motion',
-    year: '2026',
-    imageSrc: '/images/creative/motion-kinetic-01.svg',
-    videoSrc: '/videos/remotion-kinetic-study.mp4',
-    tools: ['Remotion', 'React', 'TypeScript'],
-    title: {
-      en: 'Programmatic Kinetic Typography',
-      id: 'Tipografi Kinetik Terprogram',
-    },
-    subtitle: {
-      en: 'Remotion Study · 60fps',
-      id: 'Studi Remotion · 60fps',
-    },
-    rationale: {
-      en: 'Built as a reusable Remotion template that synchronizes display typography transitions directly to timestamped voiceover markers. Spring easing curves and high-contrast slate framing keep short-form technical explainers legible on mobile screens.',
-      id: 'Dibangun sebagai template Remotion yang menyinkronkan transisi tipografi langsung dengan penanda waktu voiceover. Kurva easing pegas dan kontras warna gelap menjaga konten penjelasan teknis tetap jelas di layar ponsel.',
-    },
-  },
-  {
-    id: 'regional-tech-summit-poster',
+    id: 'arditammar-editorial',
     category: 'graphic',
+    badge: {
+      id: 'DESAIN',
+      en: 'DESIGN',
+    },
     year: '2026',
-    imageSrc: '/images/creative/event-poster-01.svg',
-    tools: ['Adobe Illustrator', 'Typography Systems'],
+    imageSrc: '/images/creative/arditammar-editorial.webp',
+    tools: ['Canva', 'Adobe Photoshop'],
     title: {
-      en: 'Makassar Youth Tech Forum',
-      id: 'Forum Teknologi Pemuda Makassar',
+      id: 'Dr. Ardiansyah — Desain Feed & Carousel Instagram',
+      en: 'Dr. Ardiansyah — Instagram Feed & Carousels',
     },
     subtitle: {
-      en: 'Event Poster & Key Visual',
-      id: 'Poster Acara & Key Visual',
+      id: '@arditammar · Konten Edukasi & Personal Brand',
+      en: '@arditammar · Personal Brand & Carousels',
     },
     rationale: {
-      en: 'Created an architectural key visual for a regional student leadership and technology summit in South Sulawesi. Oversized geometric display numerals anchor the schedule hierarchy so essential event details remain readable from across a venue.',
-      id: 'Menyusun key visual bergaya arsitektural untuk forum kepemimpinan pelajar dan teknologi di Sulawesi Selatan. Angka display geometris berukuran besar menjadi jangkar hierarki jadwal agar informasi acara tetap terbaca dari jarak jauh.',
+      id: 'Membuat desain carousel kutipan dan poster ucapan untuk akun Dr. Ardiansyah Tammar, M.Si. Warna latar gelap yang tenang dan ukuran huruf yang pas dipilih agar tulisan tetap nyaman dibaca lewat layar HP.',
+      en: 'Created quote carousels and announcement visuals for Dr. Ardiansyah Tammar, M.Si. Calm dark tones and clean typography make each slide comfortable to read on mobile screens.',
     },
   },
   {
-    id: 'organizational-social-system',
-    category: 'graphic',
+    id: 'jembatan-ilmu-motion',
+    category: 'video',
+    badge: {
+      id: 'MOTION',
+      en: 'MOTION',
+    },
     year: '2026',
-    imageSrc: '/images/creative/social-system-01.svg',
-    tools: ['Adobe Photoshop', 'Grid Templates'],
+    imageSrc: '/images/creative/jembatan-ilmu-motion.webp',
+    tools: ['Remotion', 'Canva', 'CapCut'],
     title: {
-      en: 'Modular Announcement System',
-      id: 'Sistem Pengumuman Modular',
+      id: 'Jembatan Ilmu — Video Edukasi Ringkasan Buku',
+      en: 'Jembatan Ilmu — Short Book Insight Videos',
     },
     subtitle: {
-      en: 'Social Media Design System',
-      id: 'Sistem Desain Media Sosial',
+      id: '@jembatanilmuku · Konten Harian TikTok',
+      en: '@jembatanilmuku · Daily TikTok Series',
     },
     rationale: {
-      en: 'Standardized recurring organizational announcements into modular portrait frames with interchangeable header pills and photography masks. The system reduced turnaround time for weekly publications while maintaining a cohesive institutional identity.',
-      id: 'Menstandarkan pengumuman rutin organisasi ke dalam bingkai potret modular dengan pil kategori dan masking foto yang konsisten. Sistem ini mempercepat produksi publikasi mingguan sambil menjaga identitas visual tetap selaras.',
+      id: 'Membuat template video edukasi harian bertema papan tulis untuk akun "1 Hari, 1 Buku, 1 Bab". Format sampul dan teks yang seragam membuat produksi video harian lebih cepat sekaligus mudah diingat penonton.',
+      en: 'Built a repeatable chalkboard-style video template for the daily "1 Day, 1 Book, 1 Chapter" TikTok channel. Consistent thumbnails and clear text layouts speed up daily production and help viewers recognize the channel right away.',
     },
   },
   {
-    id: 'product-motion-reel',
-    category: 'motion',
+    id: 'tarekat-al-muhammadiyah',
+    category: 'video',
+    badge: {
+      id: 'CAPCUT',
+      en: 'CAPCUT',
+    },
     year: '2026',
-    imageSrc: '/images/creative/motion-reel-01.svg',
-    videoSrc: '/videos/interface-motion-reel.mp4',
-    tools: ['Remotion', 'TypeScript', 'CSS Motion'],
+    imageSrc: '/images/creative/tarekat-al-muhammadiyah.webp',
+    tools: ['CapCut', 'Canva'],
     title: {
-      en: 'Interface Telemetry Motion Reel',
-      id: 'Reel Motion Telemetri Antarmuka',
+      id: 'Tarekat Al-Muhammadiyah — Editing Video Kajian',
+      en: 'Tarekat Al-Muhammadiyah — Short Video Editing',
     },
     subtitle: {
-      en: 'Short-Form UI Motion · 9:16',
-      id: 'Motion UI Format Pendek · 9:16',
+      id: '@tarekatalmuhammadiyah.id · Editing CapCut & TikTok',
+      en: '@tarekatalmuhammadiyah.id · CapCut Editing & TikTok',
     },
     rationale: {
-      en: 'A programmatic UI showcase translating dashboard state transitions and Telegram bot notifications into paced portrait motion sequences. Deliberate pause beats let viewers absorb interface details instead of rushing through rapid cuts.',
-      id: 'Eksplorasi visual UI terprogram yang menerjemahkan transisi dashboard dan notifikasi bot Telegram ke dalam urutan motion potret yang terukur. Jeda ritmis memberi ruang bagi penonton untuk menangkap detail antarmuka secara utuh.',
-    },
-  },
-  {
-    id: 'brand-monogram-identity',
-    category: 'graphic',
-    year: '2025',
-    imageSrc: '/images/creative/brand-identity-01.svg',
-    tools: ['Adobe Illustrator', 'Brand Guidelines'],
-    title: {
-      en: 'Editorial Brand Identity Study',
-      id: 'Studi Identitas Brand Editorial',
-    },
-    subtitle: {
-      en: 'Identity & Stationery System',
-      id: 'Sistem Identitas & Alat Tulis',
-    },
-    rationale: {
-      en: 'Explored a quiet editorial identity pairing sharp serif-inspired contrast with utilitarian monospace metadata across digital cards and print layouts. Warm off-white tones soften deep navy surfaces to balance warmth with technical credibility.',
-      id: 'Mengeksplorasi identitas editorial tenang yang memadukan kontras huruf tegas dengan metadata monospace fungsional pada kartu digital dan cetak. Nada hangat off-white menyeimbangkan warna navy gelap agar terasa dekat sekaligus kredibel.',
+      id: 'Mengerjakan editing potongan video kajian "Ngaji Tasawuf" menggunakan CapCut beserta desain sampul yang rapi untuk TikTok. Penempatan judul yang jelas di bagian atas membantu penonton langsung memahami topik kajian sejak detik pertama.',
+      en: 'Edited short "Ngaji Tasawuf" lecture clips in CapCut along with matching cover designs for TikTok. Clear headline placement at the top helps viewers grasp each topic immediately.',
     },
   },
 ];

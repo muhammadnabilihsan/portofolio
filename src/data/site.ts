@@ -1,15 +1,15 @@
 export const siteConfig = {
   name: 'M Nabil Ihsan',
   wordmark: 'Nabil.',
-  email: 'hello@nabilihsan.dev',
+  email: 'nabilihsan070404@gmail.com',
   cvPath: '/cv/M-Nabil-Ihsan-CV.pdf',
   portraitPath: '/images/nabil-portrait.webp',
-  siteUrl: 'https://nabilihsan.dev',
+  siteUrl: 'https://nabilihsan.my.id',
   socials: {
     github: 'https://github.com/muhammadnabilihsan',
     linkedin: 'https://linkedin.com/in/muhammad-nabil-ihsan',
-    email: 'mailto:hello@nabilihsan.dev',
-    whatsapp: 'https://wa.me/6281200000000',
+    email: 'mailto:nabilihsan070404@gmail.com',
+    whatsapp: 'https://wa.me/6282238638607',
     telegram: 'https://t.me/muhammadnabilihsan',
     instagram: 'https://www.instagram.com/muhammad_nabilihsan/',
   },
@@ -25,6 +25,7 @@ export const siteConfig = {
     'PostgreSQL / SQLite',
     'Remotion',
     'Adobe Photoshop',
-    'Adobe Illustrator',
+    'Canva',
+    'CapCut',
   ],
 } as const;

@@ -5,11 +5,25 @@ interface Props {
   download?: boolean;
   target?: '_blank' | '_self';
   rel?: string;
+  variant?: 'primary' | 'secondary';
   class?: string;
 }
 
-const { href, label, download = false, target, rel, class: className = '' } = Astro.props;
+const {
+  href,
+  label,
+  download = false,
+  target,
+  rel,
+  variant = 'primary',
+  class: className = '',
+} = Astro.props;
 const computedRel = target === '_blank' ? (rel ?? 'noopener noreferrer') : rel;
+
+const baseStyles =
+  variant === 'primary'
+    ? 'bg-[#0F172A] hover:bg-[#1E293B] text-white border border-[#0F172A]'
+    : 'bg-white hover:bg-[#FAFAFA] text-[#0F172A] border border-[#E4E4E7] hover:border-[#CBD5E1]';
 ---
 
 <a
@@ -17,27 +31,23 @@ const computedRel = target === '_blank' ? (rel ?? 'noopener noreferrer') : rel;
   download={download ? '' : undefined}
   target={target}
   rel={computedRel}
-  class={`group inline-flex items-center gap-3 rounded-full bg-[#D6B472] hover:bg-[#E5C78C] text-[#0B1120] font-medium text-sm pl-5 pr-1.5 py-1.5 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D6B472] ${className}`}
+  class={`group inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F172A] ${baseStyles} ${className}`}
 >
   <span>{label}</span>
-  <span
-    class="w-8 h-8 rounded-full bg-[#0B1120] text-[#F8F7F4] inline-flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105"
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="15"
+    height="15"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    class="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
     aria-hidden="true"
   >
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      class="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-    >
-      <path d="M7 7h10v10"></path>
-      <path d="M7 17 17 7"></path>
-    </svg>
-  </span>
+    <path d="M7 7h10v10"></path>
+    <path d="M7 17 17 7"></path>
+  </svg>
 </a>

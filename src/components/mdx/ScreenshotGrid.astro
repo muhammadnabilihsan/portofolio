@@ -18,12 +18,12 @@ const { items } = Astro.props;
   {
     items.map((item) => (
       <figure
-        class={`overflow-hidden rounded-2xl border border-[#E6E2DA] bg-white shadow-sm ${
+        class={`overflow-hidden rounded-2xl border border-zinc-200 bg-white ${
           item.wide ? 'sm:col-span-2' : ''
         }`}
       >
         <div
-          class={`overflow-hidden bg-[#0B1120] ${
+          class={`overflow-hidden bg-zinc-100 ${
             item.naturalAspect ? '' : 'aspect-[16/10]'
           }`}
         >
@@ -38,7 +38,7 @@ const { items } = Astro.props;
             }
           />
         </div>
-        <figcaption class="border-t border-[#E6E2DA] px-4 py-3 font-mono text-xs text-[#475569]">
+        <figcaption class="border-t border-zinc-100 px-4 py-3 text-xs leading-relaxed text-slate-600">
           {item.caption}
         </figcaption>
       </figure>

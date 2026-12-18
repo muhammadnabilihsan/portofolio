@@ -11,14 +11,14 @@ interface CreativeArchiveProps {
   filters: {
     all: string;
     graphic: string;
-    motion: string;
+    video: string;
   };
   modalLabels: {
     category: string;
     tools: string;
     rationale: string;
     close: string;
-    motionTag: string;
+    videoTag: string;
     graphicTag: string;
     hoverToPlay: string;
   };
@@ -27,20 +27,16 @@ interface CreativeArchiveProps {
 interface GalleryCardProps {
   item: CreativeItem;
   lang: Locale;
-  motionTag: string;
-  graphicTag: string;
   onSelect: () => void;
 }
 
-function GalleryCard({ item, lang, motionTag, graphicTag, onSelect }: GalleryCardProps) {
+function GalleryCard({ item, lang, onSelect }: GalleryCardProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [videoBroken, setVideoBroken] = useState(false);
 
   const handleMouseEnter = () => {
-    if (item.category === 'motion' && item.videoSrc && !videoBroken && videoRef.current) {
-      videoRef.current.play().catch(() => {
-        // Autoplay or missing local file gracefully falls back to poster image
-      });
+    if (item.category === 'video' && item.videoSrc && !videoBroken && videoRef.current) {
+      videoRef.current.play().catch(() => {});
     }
   };
 
@@ -59,11 +55,11 @@ function GalleryCard({ item, lang, motionTag, graphicTag, onSelect }: GalleryCar
       onMouseLeave={handleMouseLeave}
       onFocus={handleMouseEnter}
       onBlur={handleMouseLeave}
-      className="gallery-card-glow group relative flex flex-col text-left aspect-[4/5] w-full overflow-hidden rounded-2xl bg-[#131C31] border border-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D6B472]"
+      className="group flex flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white text-left transition-all duration-200 hover:border-zinc-300 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F172A]"
     >
-      {/* Visual Surface */}
-      <div className="relative h-full w-full overflow-hidden">
-        {item.category === 'motion' && item.videoSrc && !videoBroken ? (
+      {/* Clean Visual Preview */}
+      <div className="relative aspect-[4/5] w-full overflow-hidden border-b border-zinc-100 bg-zinc-100">
+        {item.category === 'video' && item.videoSrc && !videoBroken ? (
           <video
             ref={videoRef}
             src={item.videoSrc}
@@ -73,35 +69,31 @@ function GalleryCard({ item, lang, motionTag, graphicTag, onSelect }: GalleryCar
             playsInline
             preload="none"
             onError={() => setVideoBroken(true)}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
           />
         ) : (
           <img
             src={item.imageSrc}
             alt={item.title[lang]}
             loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
           />
         )}
 
-        {/* Top Badge Row */}
-        <div className="absolute inset-x-3.5 top-3.5 flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0B1120]/80 backdrop-blur-md border border-white/10 px-2.5 py-1 font-mono text-[10px] font-medium tracking-[0.12em] text-[#D6B472]">
-            {item.category === 'motion' && <Play className="h-2.5 w-2.5 fill-current" />}
-            {item.category === 'motion' ? motionTag : graphicTag}
-          </span>
-          <span className="rounded-full bg-[#0B1120]/75 backdrop-blur-md border border-white/10 px-2.5 py-1 font-mono text-[10px] text-[#CBD5E1]">
-            {item.year}
-          </span>
-        </div>
+        <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-md border border-zinc-200/80 bg-white/95 px-2 py-0.5 font-mono text-[10px] font-medium text-slate-700 shadow-2xs">
+          {item.category === 'video' && <Play className="h-2.5 w-2.5 fill-current" />}
+          {item.badge[lang]}
+        </span>
+      </div>
 
-        {/* Bottom Editorial Caption Overlay */}
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B1120] via-[#0B1120]/85 to-transparent p-4 pt-12">
-          <p className="font-mono text-[11px] text-[#94A3B8]">{item.subtitle[lang]}</p>
-          <h3 className="mt-1 font-display text-base font-semibold leading-snug text-[#F8FAFC] group-hover:text-[#D6B472] transition-colors">
-            {item.title[lang]}
-          </h3>
-        </div>
+      {/* Separate Clean Caption Below Image (Never overlaps content) */}
+      <div className="p-4">
+        <h3 className="text-sm font-semibold leading-snug text-[#0F172A] line-clamp-2">
+          {item.title[lang]}
+        </h3>
+        <p className="mt-1 text-xs text-slate-500 line-clamp-1">
+          {item.subtitle[lang]}
+        </p>
       </div>
     </button>
   );
@@ -155,16 +147,16 @@ export default function CreativeArchive({
   const tabOptions: { id: FilterTab; label: string }[] = [
     { id: 'all', label: filters.all },
     { id: 'graphic', label: filters.graphic },
-    { id: 'motion', label: filters.motion },
+    { id: 'video', label: filters.video },
   ];
 
   return (
     <div>
-      {/* Filter Tabs */}
+      {/* Minimal Segmented Filter Tabs */}
       <div
         role="tablist"
         aria-label="Creative archive categories"
-        className="inline-flex flex-wrap items-center gap-1.5 rounded-full bg-white/[0.04] border border-white/10 p-1.5"
+        className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-zinc-200 bg-zinc-100/80 p-1"
       >
         {tabOptions.map((tab) => {
           const isActive = activeFilter === tab.id;
@@ -175,10 +167,10 @@ export default function CreativeArchive({
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveFilter(tab.id)}
-              className={`rounded-full px-4 py-1.5 font-mono text-xs font-medium transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D6B472] ${
+              className={`rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F172A] ${
                 isActive
-                  ? 'bg-[#D6B472] text-[#0B1120]'
-                  : 'text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-white/[0.05]'
+                  ? 'bg-white text-[#0F172A] shadow-2xs'
+                  : 'text-slate-600 hover:text-[#0F172A]'
               }`}
             >
               {tab.label}
@@ -187,21 +179,19 @@ export default function CreativeArchive({
         })}
       </div>
 
-      {/* 4-Column Portrait Gallery Grid */}
-      <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {/* 4-Column Clean Portrait Grid */}
+      <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {filteredItems.map((item) => (
           <GalleryCard
             key={item.id}
             item={item}
             lang={lang}
-            motionTag={modalLabels.motionTag}
-            graphicTag={modalLabels.graphicTag}
             onSelect={() => setSelectedId(item.id)}
           />
         ))}
       </div>
 
-      {/* Dark Glass Lightbox Modal */}
+      {/* Clean Light Lightbox Modal */}
       {selectedItem && (
         <div
           role="dialog"
@@ -209,28 +199,26 @@ export default function CreativeArchive({
           aria-labelledby="lightbox-title"
           className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
         >
-          {/* Backdrop */}
           <div
-            className="absolute inset-0 bg-[#0B1120]/85 backdrop-blur-md"
+            className="absolute inset-0 bg-slate-900/50 backdrop-blur-xs"
             onClick={() => setSelectedId(null)}
           />
 
-          {/* Modal Card */}
-          <div className="relative z-10 grid max-h-[90vh] w-full max-w-4xl grid-cols-1 overflow-y-auto rounded-[24px] border border-white/15 bg-[#131C31]/95 text-[#F8FAFC] shadow-[0_32px_90px_rgba(0,0,0,0.65)] lg:grid-cols-12">
-            {/* Close button */}
+          <div className="relative z-10 grid max-h-[90vh] w-full max-w-4xl grid-cols-1 overflow-y-auto rounded-2xl border border-zinc-200 bg-white text-[#0F172A] shadow-2xl lg:grid-cols-12">
+            {/* Close Button */}
             <button
               type="button"
               onClick={() => setSelectedId(null)}
               aria-label={modalLabels.close}
-              className="absolute right-4 top-4 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#0B1120]/80 border border-white/15 text-[#F8FAFC] hover:border-[#D6B472] hover:text-[#D6B472] transition-colors"
+              className="absolute right-4 top-4 z-20 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-white text-slate-600 hover:bg-zinc-50 hover:text-[#0F172A] transition-colors"
             >
               <X className="h-4 w-4" />
             </button>
 
             {/* Media Column */}
-            <div className="relative flex items-center justify-center bg-[#0B1120] p-4 sm:p-6 lg:col-span-7">
-              <div className="w-full max-w-[380px] overflow-hidden rounded-2xl border border-white/10 aspect-[4/5] bg-[#131C31]">
-                {selectedItem.category === 'motion' &&
+            <div className="flex items-center justify-center border-b lg:border-b-0 lg:border-r border-zinc-200 bg-[#FAFAFA] p-4 sm:p-6 lg:col-span-7">
+              <div className="flex w-full max-w-[390px] max-h-[76vh] items-center justify-center overflow-hidden rounded-xl border border-zinc-200 bg-white">
+                {selectedItem.category === 'video' &&
                 selectedItem.videoSrc &&
                 !modalVideoBroken ? (
                   <video
@@ -242,13 +230,13 @@ export default function CreativeArchive({
                     muted
                     playsInline
                     onError={() => setModalVideoBroken(true)}
-                    className="h-full w-full object-cover"
+                    className="max-h-[76vh] w-full object-contain"
                   />
                 ) : (
                   <img
                     src={selectedItem.imageSrc}
                     alt={selectedItem.title[lang]}
-                    className="h-full w-full object-cover"
+                    className="max-h-[76vh] w-auto max-w-full object-contain"
                   />
                 )}
               </div>
@@ -257,10 +245,10 @@ export default function CreativeArchive({
             {/* Metadata & Rationale Column */}
             <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
               <div>
-                <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#D6B472]">
+                <div className="flex items-center gap-2 font-mono text-xs text-slate-500">
                   <span>
-                    {selectedItem.category === 'motion'
-                      ? filters.motion
+                    {selectedItem.category === 'video'
+                      ? filters.video
                       : filters.graphic}
                   </span>
                   <span>·</span>
@@ -269,32 +257,32 @@ export default function CreativeArchive({
 
                 <h3
                   id="lightbox-title"
-                  className="mt-3 font-display text-2xl font-semibold leading-tight text-[#F8FAFC]"
+                  className="mt-2.5 pr-8 text-xl font-bold leading-snug text-[#0F172A]"
                 >
                   {selectedItem.title[lang]}
                 </h3>
-                <p className="mt-1 font-mono text-xs text-[#94A3B8]">
+                <p className="mt-1 text-xs text-slate-500">
                   {selectedItem.subtitle[lang]}
                 </p>
 
-                <div className="mt-6 border-t border-white/10 pt-5">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#94A3B8]">
+                <div className="mt-6 border-t border-zinc-100 pt-5">
+                  <p className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-slate-500">
                     {modalLabels.rationale}
                   </p>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#CBD5E1]">
+                  <p className="mt-2 text-sm leading-6 text-slate-600">
                     {selectedItem.rationale[lang]}
                   </p>
                 </div>
 
-                <div className="mt-6 border-t border-white/10 pt-5">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#94A3B8]">
+                <div className="mt-6 border-t border-zinc-100 pt-5">
+                  <p className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-slate-500">
                     {modalLabels.tools}
                   </p>
-                  <div className="mt-2.5 flex flex-wrap gap-2">
+                  <div className="mt-2.5 flex flex-wrap gap-1.5">
                     {selectedItem.tools.map((tool) => (
                       <span
                         key={tool}
-                        className="rounded-full border border-white/10 bg-[#0B1120] px-3 py-1 font-mono text-xs text-[#CBD5E1]"
+                        className="rounded-md border border-zinc-200 bg-[#FAFAFA] px-2.5 py-1 font-mono text-xs text-slate-700"
                       >
                         {tool}
                       </span>
@@ -303,10 +291,9 @@ export default function CreativeArchive({
                 </div>
               </div>
 
-              {/* Next / Prev Controls */}
               {filteredItems.length > 1 && (
-                <div className="mt-8 flex items-center justify-between border-t border-white/10 pt-5">
-                  <span className="font-mono text-xs text-[#94A3B8]">
+                <div className="mt-8 flex items-center justify-between border-t border-zinc-100 pt-4">
+                  <span className="font-mono text-xs text-slate-500">
                     {String(selectedIndex + 1).padStart(2, '0')} /{' '}
                     {String(filteredItems.length).padStart(2, '0')}
                   </span>
@@ -319,7 +306,7 @@ export default function CreativeArchive({
                         setSelectedId(filteredItems[prevIndex].id);
                       }}
                       aria-label="Previous item"
-                      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#0B1120] text-[#F8FAFC] hover:border-[#D6B472] hover:text-[#D6B472] transition-colors"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-white text-slate-700 hover:bg-zinc-50 hover:text-[#0F172A] transition-colors"
                     >
                       <ChevronLeft className="h-4 w-4" />
                     </button>
@@ -330,7 +317,7 @@ export default function CreativeArchive({
                         setSelectedId(filteredItems[nextIndex].id);
                       }}
                       aria-label="Next item"
-                      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#0B1120] text-[#F8FAFC] hover:border-[#D6B472] hover:text-[#D6B472] transition-colors"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-white text-slate-700 hover:bg-zinc-50 hover:text-[#0F172A] transition-colors"
                     >
                       <ChevronRight className="h-4 w-4" />
                     </button>

@@ -11,7 +11,7 @@ interface Props {
   ogImage?: string;
 }
 
-const { title, description, lang, ogImage = '/images/og-cover.svg' } = Astro.props;
+const { title, description, lang, ogImage = '/images/og-cover.png' } = Astro.props;
 const t = useTranslations(lang);
 
 const pathname = Astro.url.pathname;
@@ -21,6 +21,42 @@ const canonicalUrl = new URL(pathname, siteConfig.siteUrl).toString();
 const enHref = new URL(enPath, siteConfig.siteUrl).toString();
 const idHref = new URL(idPath, siteConfig.siteUrl).toString();
 const ogImageUrl = new URL(ogImage, siteConfig.siteUrl).toString();
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: siteConfig.name,
+  url: siteConfig.siteUrl,
+  jobTitle: 'Software & AI Engineer',
+  email: `mailto:${siteConfig.email}`,
+  image: new URL(siteConfig.portraitPath, siteConfig.siteUrl).toString(),
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Makassar',
+    addressRegion: 'South Sulawesi',
+    addressCountry: 'ID',
+  },
+  sameAs: [
+    siteConfig.socials.github,
+    siteConfig.socials.linkedin,
+    siteConfig.socials.instagram,
+    siteConfig.socials.telegram,
+  ],
+  knowsAbout: [
+    'Fullstack Web Development',
+    'Laravel',
+    'React',
+    'TypeScript',
+    'Python',
+    'FastAPI',
+    'AI Workflow Automation',
+    'Graphic Design',
+    'Canva',
+    'Adobe Photoshop',
+    'CapCut',
+    'Remotion',
+  ],
+};
 ---
 
 <!doctype html>
@@ -28,16 +64,16 @@ const ogImageUrl = new URL(ogImage, siteConfig.siteUrl).toString();
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0B1120" />
+    <meta name="theme-color" content="#FFFFFF" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={siteConfig.name} />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="alternate" hreflang="en" href={enHref} />
     <link rel="alternate" hreflang="id" href={idHref} />
-    <link rel="alternate" hreflang="x-default" href={enHref} />
+    <link rel="alternate" hreflang="en" href={enHref} />
+    <link rel="alternate" hreflang="x-default" href={idHref} />
 
     <!-- OpenGraph -->
     <meta property="og:type" content="website" />
@@ -46,6 +82,8 @@ const ogImageUrl = new URL(ogImage, siteConfig.siteUrl).toString();
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:locale" content={lang === 'id' ? 'id_ID' : 'en_US'} />
     <meta property="og:locale:alternate" content={lang === 'id' ? 'en_US' : 'id_ID'} />
 
@@ -55,23 +93,21 @@ const ogImageUrl = new URL(ogImage, siteConfig.siteUrl).toString();
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
 
-    <!-- Fonts: Clash Display (Fontshare) + Plus Jakarta Sans & JetBrains Mono (Google Fonts) -->
-    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
-    <link
-      href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <!-- Fonts: Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#F8F7F4] text-[#0F172A] antialiased selection:bg-[#D6B472]/30 selection:text-[#0B1120]">
+  <body class="bg-white text-[#0F172A] antialiased selection:bg-slate-200 selection:text-[#0F172A]">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-[#D6B472] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#0B1120] focus:shadow-lg"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-[#0F172A] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:shadow-lg"
     >
       {t.nav.skipToContent}
     </a>

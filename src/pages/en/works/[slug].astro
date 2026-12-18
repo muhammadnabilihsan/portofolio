@@ -1,6 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
-import CaseStudyLayout from '../../layouts/CaseStudyLayout.astro';
+import CaseStudyLayout from '../../../layouts/CaseStudyLayout.astro';
 
 export async function getStaticPaths() {
   const enWorks = await getCollection('works', ({ data }) => data.locale === 'en');
