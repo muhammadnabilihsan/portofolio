@@ -35,7 +35,6 @@ All live portfolio assets have been optimized to WebP/PNG and wired into product
 | Item ID | Image Path | Category |
 | --- | --- | --- |
 | `masjid-alkautsar-cltc` | `public/images/creative/masjid-alkautsar-cltc.webp` | Graphic Design |
-| `arditammar-editorial` | `public/images/creative/arditammar-editorial.webp` | Graphic Design |
 | `jembatan-ilmu-motion` | `public/images/creative/jembatan-ilmu-motion.webp` | Motion |
 | `tarekat-al-muhammadiyah` | `public/images/creative/tarekat-al-muhammadiyah.webp` | Motion |
 

@@ -1,6 +1,6 @@
 ---
 import CreativeArchive from './CreativeArchive';
-import { creativeItems } from '../data/creative';
+import { creativeWorks } from '../data/creativeWorks';
 import { useTranslations } from '../i18n/utils';
 import type { Locale } from '../i18n/ui';
 
@@ -32,7 +32,7 @@ const t = useTranslations(lang);
       <CreativeArchive
         client:visible
         lang={lang}
-        items={creativeItems}
+        items={creativeWorks}
         filters={t.creative.filters}
         modalLabels={t.creative.modal}
       />

@@ -20,6 +20,8 @@ techStack:
   - "Google Sheets (gspread)"
   - "Linux VPS"
 githubUrl: "https://github.com/muhammadnabilihsan"
+impactBadge: "Log in < 5s · Text, Receipt & Voice"
+demoAnchor: "#demo-interaktif"
 metrics:
   - label: "Input Mode"
     value: "Voice & Text"
@@ -34,6 +36,13 @@ metrics:
 import ArchitectureDiagram from '../../../components/mdx/ArchitectureDiagram.astro';
 import CaseCallout from '../../../components/mdx/CaseCallout.astro';
 import ScreenshotGrid from '../../../components/mdx/ScreenshotGrid.astro';
+import CafiSimulator from '../../../components/CafiSimulator';
+
+<h2 id="demo-interaktif" class="scroll-mt-20">Interactive Demo</h2>
+
+Try the CAFI bot workflow directly below. Pick **Text**, **Receipt Photo**, or **Voice Note** to simulate real-time entity extraction and automatic syncing to the financial ledger.
+
+<CafiSimulator client:visible lang="en" />
 
 ## Overview & Context
 

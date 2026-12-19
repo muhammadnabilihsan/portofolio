@@ -20,6 +20,8 @@ techStack:
   - "Google Sheets (gspread)"
   - "Linux VPS"
 githubUrl: "https://github.com/muhammadnabilihsan"
+impactBadge: "Catat < 5 Detik · Teks, Struk & Suara"
+demoAnchor: "#demo-interaktif"
 metrics:
   - label: "Mode Input"
     value: "Suara & Teks"
@@ -34,6 +36,13 @@ metrics:
 import ArchitectureDiagram from '../../../components/mdx/ArchitectureDiagram.astro';
 import CaseCallout from '../../../components/mdx/CaseCallout.astro';
 import ScreenshotGrid from '../../../components/mdx/ScreenshotGrid.astro';
+import CafiSimulator from '../../../components/CafiSimulator';
+
+<h2 id="demo-interaktif" class="scroll-mt-20">Interactive Demo</h2>
+
+Coba langsung alur kerja bot CAFI di bawah ini. Pilih input **Teks**, **Foto Struk**, atau **Pesan Suara** untuk melihat bagaimana pesan diproses oleh AI dan langsung masuk ke buku besar Google Sheets secara otomatis.
+
+<CafiSimulator client:visible lang="id" />
 
 ## Gambaran Umum & Konteks
 

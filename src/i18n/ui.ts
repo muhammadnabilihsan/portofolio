@@ -1,6 +1,9 @@
 export type Locale = 'id' | 'en';
 
+export type CapabilityTier = 'engineering' | 'creative';
+
 export interface CapabilityCardItem {
+  tier: CapabilityTier;
   eyebrow: string;
   title: string;
   description: string;
@@ -53,6 +56,8 @@ export interface UIDictionary {
     eyebrow: string;
     heading: string;
     subtitle: string;
+    primaryTierLabel: string;
+    creativeTierLabel: string;
     cards: CapabilityCardItem[];
     stackLabel: string;
   };
@@ -67,6 +72,7 @@ export interface UIDictionary {
       action: string;
     };
     readCaseStudy: string;
+    tryDemo: string;
     previewLabel: string;
   };
   creative: {
@@ -80,8 +86,10 @@ export interface UIDictionary {
     };
     modal: {
       category: string;
+      role: string;
       tools: string;
       rationale: string;
+      viewExternal: string;
       close: string;
       videoTag: string;
       graphicTag: string;
@@ -91,10 +99,12 @@ export interface UIDictionary {
   contact: {
     eyebrow: string;
     heading: string;
+    subtext: string;
     primaryCta: string;
     copyEmail: string;
     copied: string;
     directLinksLabel: string;
+    whatsappSubtitle: string;
     copyright: string;
   };
   caseStudy: {
@@ -116,7 +126,7 @@ export const ui: Record<Locale, UIDictionary> = {
     meta: {
       homeTitle: 'M Nabil Ihsan — Software & AI Engineer',
       homeDescription:
-        'Portofolio M Nabil Ihsan dari Makassar. Membuat website, otomasi AI, desain grafis, dan editing video yang rapi serta mudah dipakai.',
+        'Portofolio M Nabil Ihsan dari Makassar. Membangun aplikasi web fullstack & otomasi AI — dengan eksekusi visual yang siap pakai.',
       workTitleSuffix: 'Studi Kasus — M Nabil Ihsan',
     },
     nav: {
@@ -131,30 +141,30 @@ export const ui: Record<Locale, UIDictionary> = {
     },
     hero: {
       eyebrow: 'SOFTWARE & AI ENGINEER',
-      headlinePrefix: 'Membuat website, ',
+      headlinePrefix: 'Membangun aplikasi web & ',
       headlineHighlight: 'otomasi AI',
-      headlineSuffix: ', dan konten visual yang rapi serta mudah dipakai.',
+      headlineSuffix: ' — dengan eksekusi visual yang siap pakai.',
       secondaryCta: 'Lihat Proyek',
-      statusLabel: 'Tersedia untuk Kerja & Freelance',
+      statusLabel: 'Tersedia untuk Kerja Penuh Waktu & Freelance',
       location: 'Makassar, Indonesia',
       intro:
-        'Saya membantu membangun aplikasi web, bot otomasi berbasis AI, desain grafis, dan editing video pendek yang siap langsung digunakan.',
+        'Saya merancang sistem web fullstack dan bot otomasi AI untuk memangkas pekerjaan manual, sekaligus membantu kebutuhan desain visual dan video pendek agar produk lebih cepat menjangkau audiens.',
       primaryCta: 'Diskusi Proyek',
       githubLabel: 'Profil GitHub',
       portraitAlt: 'Foto M Nabil Ihsan, Software dan AI Engineer',
       proofStrip: [
-        { title: 'Website Fullstack', subtitle: 'Laravel · React · TypeScript' },
+        { title: 'Fullstack Web', subtitle: 'Laravel · React · TypeScript' },
         { title: 'AI & Otomasi', subtitle: 'Python · FastAPI · LLM' },
-        { title: 'Desain & Video', subtitle: 'Canva · Photoshop · CapCut' },
-        { title: 'Deploy Server', subtitle: 'Linux VPS · IDCloudHost' },
+        { title: 'Visual & Motion', subtitle: 'Photoshop · Remotion · CapCut' },
+        { title: 'Deployment', subtitle: 'Linux VPS · Production Ready' },
       ],
     },
     about: {
       eyebrow: 'TENTANG SAYA',
-      heading: 'Fokus pada hasil yang jelas, rapi, dan benar-benar berguna.',
+      heading: 'Menjembatani sistem yang kuat dengan tampilan yang mudah dipahami.',
       paragraphs: [
-        'Halo, saya M Nabil Ihsan, Software & AI Engineer yang tinggal di Makassar. Sehari-hari saya membuat aplikasi web menggunakan Laravel, React, dan TypeScript, serta membangun bot dan otomasi AI dengan Python dan FastAPI agar pekerjaan rutin jadi jauh lebih cepat.',
-        'Selain coding, saya juga mengerjakan desain grafis di Canva dan Adobe Photoshop, serta editing video pendek menggunakan CapCut dan Remotion. Mengerjakan sisi teknis sekaligus visual membantu saya membuat karya yang enak dilihat dan gampang dipahami pengguna.',
+        'Halo, saya M Nabil Ihsan, Software & AI Engineer yang berbasis di Makassar. Fokus utama saya adalah membangun aplikasi web yang terstruktur serta sistem otomasi berbasis AI agar alur kerja tim maupun bisnis berjalan jauh lebih ringkas.',
+        'Berbeda dari pengembang yang hanya berhenti di kode, saya juga terbiasa menangani desain grafis dan produksi video pendek. Kombinasi pola pikir teknis dan kepekaan visual ini membuat setiap sistem maupun konten yang saya kerjakan tidak hanya berjalan stabil, tetapi juga rapi, intuitif, dan langsung siap dipakai pengguna.',
       ],
       downloadCv: 'Unduh CV',
     },
@@ -162,9 +172,12 @@ export const ui: Record<Locale, UIDictionary> = {
       eyebrow: 'LAYANAN & KEAHLIAN',
       heading: 'Yang bisa saya bantu kerjakan.',
       subtitle:
-        'Mulai dari pembuatan website dan otomasi AI, sampai desain konten dan editing video sosial media.',
+        'Berfokus pada pengembangan sistem web dan otomasi AI, didukung eksekusi desain visual serta produksi video pendek.',
+      primaryTierLabel: 'FOKUS UTAMA · ENGINEERING',
+      creativeTierLabel: 'LAYANAN KREATIF',
       cards: [
         {
+          tier: 'engineering',
           eyebrow: 'WEB',
           title: 'Pembuatan Website Fullstack',
           description:
@@ -176,6 +189,7 @@ export const ui: Record<Locale, UIDictionary> = {
           ],
         },
         {
+          tier: 'engineering',
           eyebrow: 'UNGGULAN · AI',
           title: 'Bot & Otomasi Berbasis AI',
           description:
@@ -188,6 +202,7 @@ export const ui: Record<Locale, UIDictionary> = {
           featured: true,
         },
         {
+          tier: 'creative',
           eyebrow: 'DESAIN',
           title: 'Desain Grafis & Konten Sosial Media',
           description:
@@ -199,6 +214,7 @@ export const ui: Record<Locale, UIDictionary> = {
           ],
         },
         {
+          tier: 'creative',
           eyebrow: 'VIDEO',
           title: 'Editing Video Pendek & Motion',
           description:
@@ -224,6 +240,7 @@ export const ui: Record<Locale, UIDictionary> = {
         action: 'Detail',
       },
       readCaseStudy: 'Lihat Detail Proyek',
+      tryDemo: 'Coba Demo Interaktif',
       previewLabel: 'Pratinjau Proyek',
     },
     creative: {
@@ -238,8 +255,10 @@ export const ui: Record<Locale, UIDictionary> = {
       },
       modal: {
         category: 'Kategori',
+        role: 'Peran',
         tools: 'Tools yang Dipakai',
         rationale: 'Penjelasan Singkat',
+        viewExternal: 'Lihat Akun / Postingan',
         close: 'Tutup pratinjau',
         videoTag: 'VIDEO',
         graphicTag: 'DESAIN',
@@ -249,11 +268,14 @@ export const ui: Record<Locale, UIDictionary> = {
     contact: {
       eyebrow: 'HUBUNGI SAYA',
       heading:
-        'Sedang mencari Software & AI Engineer, atau butuh bantuan membuat website dan konten visual?',
+        'Sedang mencari Software & AI Engineer untuk tim Anda, atau butuh partner membangun sistem dan konten visual?',
+      subtext:
+        'Terbuka untuk peran penuh waktu (remote/onsite) maupun proyek freelance terukur.',
       primaryCta: 'Kirim Email',
       copyEmail: 'Salin Email',
       copied: 'Tersalin!',
       directLinksLabel: 'KONTAK & MEDIA SOSIAL',
+      whatsappSubtitle: 'Chat langsung via WhatsApp',
       copyright: '© 2026 M Nabil Ihsan · Makassar, Indonesia.',
     },
     caseStudy: {
@@ -273,7 +295,7 @@ export const ui: Record<Locale, UIDictionary> = {
     meta: {
       homeTitle: 'M Nabil Ihsan — Software & AI Engineer',
       homeDescription:
-        'Portfolio of M Nabil Ihsan based in Makassar, Indonesia. Building clear websites, practical AI automations, graphic design, and short-form video edits.',
+        'Portfolio of M Nabil Ihsan based in Makassar, Indonesia. Building fullstack web apps & AI automation — backed by sharp visual execution.',
       workTitleSuffix: 'Project Details — M Nabil Ihsan',
     },
     nav: {
@@ -288,30 +310,30 @@ export const ui: Record<Locale, UIDictionary> = {
     },
     hero: {
       eyebrow: 'SOFTWARE & AI ENGINEER',
-      headlinePrefix: 'Building websites, ',
-      headlineHighlight: 'AI automations',
-      headlineSuffix: ', and clean visual content that is easy to use.',
-      secondaryCta: 'View Projects',
-      statusLabel: 'Open for Work & Freelance',
+      headlinePrefix: 'Building fullstack web apps & ',
+      headlineHighlight: 'AI automation',
+      headlineSuffix: ' — backed by sharp visual execution.',
+      secondaryCta: 'View Selected Work',
+      statusLabel: 'Available for Full-Time Roles & Freelance',
       location: 'Makassar, Indonesia',
       intro:
-        'I build web apps, practical AI automation bots, graphic designs, and short-form videos ready for everyday use.',
-      primaryCta: 'Start a Project',
+        'I engineer fullstack web systems and AI automation bots that eliminate repetitive work, complemented by graphic design and short-form video production to help products stand out.',
+      primaryCta: 'Start a Conversation',
       githubLabel: 'GitHub Profile',
       portraitAlt: 'Portrait of M Nabil Ihsan, Software and AI Engineer',
       proofStrip: [
         { title: 'Fullstack Web', subtitle: 'Laravel · React · TypeScript' },
         { title: 'AI & Automation', subtitle: 'Python · FastAPI · LLM' },
-        { title: 'Design & Video', subtitle: 'Canva · Photoshop · CapCut' },
-        { title: 'Server Deploy', subtitle: 'Linux VPS · IDCloudHost' },
+        { title: 'Visual & Motion', subtitle: 'Photoshop · Remotion · CapCut' },
+        { title: 'Deployment', subtitle: 'Linux VPS · Production Ready' },
       ],
     },
     about: {
       eyebrow: 'ABOUT ME',
-      heading: 'Focused on work that is clear, tidy, and genuinely useful.',
+      heading: 'Bridging reliable engineering with clear visual communication.',
       paragraphs: [
-        'Hi, I am M Nabil Ihsan, a Software & AI Engineer based in Makassar, Indonesia. I build fullstack web applications with Laravel, React, and TypeScript, along with Python and FastAPI bots that simplify repetitive tasks.',
-        'Alongside coding, I also create graphic designs in Canva and Adobe Photoshop, and edit short-form videos with CapCut and Remotion. Working across both engineering and visuals helps me keep every project easy to read and straightforward to use.',
+        'Hi, I’m M Nabil Ihsan, a Software & AI Engineer based in Makassar. My core focus is building structured web applications and AI-driven automation that streamline everyday operations and cut down manual overhead.',
+        'Alongside engineering, I handle graphic design and short-form video production. Combining technical rigor with visual sensitivity allows me to ship products and content that are not only technically solid, but also clean, intuitive, and ready for real-world use.',
       ],
       downloadCv: 'Download CV',
     },
@@ -319,9 +341,12 @@ export const ui: Record<Locale, UIDictionary> = {
       eyebrow: 'SERVICES & SKILLS',
       heading: 'What I can help you build.',
       subtitle:
-        'From fullstack websites and AI bots to social media design and short-form video editing.',
+        'Anchored in fullstack engineering and AI automation, supported by graphic design and short-form video production.',
+      primaryTierLabel: 'CORE FOCUS · ENGINEERING',
+      creativeTierLabel: 'CREATIVE SERVICES',
       cards: [
         {
+          tier: 'engineering',
           eyebrow: 'WEB',
           title: 'Fullstack Web Development',
           description:
@@ -333,6 +358,7 @@ export const ui: Record<Locale, UIDictionary> = {
           ],
         },
         {
+          tier: 'engineering',
           eyebrow: 'FEATURED · AI',
           title: 'AI Bots & Automation',
           description:
@@ -345,6 +371,7 @@ export const ui: Record<Locale, UIDictionary> = {
           featured: true,
         },
         {
+          tier: 'creative',
           eyebrow: 'DESIGN',
           title: 'Graphic & Social Media Design',
           description:
@@ -356,6 +383,7 @@ export const ui: Record<Locale, UIDictionary> = {
           ],
         },
         {
+          tier: 'creative',
           eyebrow: 'VIDEO',
           title: 'Short-Form Video Editing & Motion',
           description:
@@ -381,6 +409,7 @@ export const ui: Record<Locale, UIDictionary> = {
         action: 'Details',
       },
       readCaseStudy: 'Read Project Details',
+      tryDemo: 'Try Interactive Demo',
       previewLabel: 'Project Preview',
     },
     creative: {
@@ -395,8 +424,10 @@ export const ui: Record<Locale, UIDictionary> = {
       },
       modal: {
         category: 'Category',
+        role: 'Role',
         tools: 'Tools Used',
         rationale: 'Overview',
+        viewExternal: 'View Profile / Post',
         close: 'Close preview',
         videoTag: 'VIDEO',
         graphicTag: 'DESIGN',
@@ -406,11 +437,14 @@ export const ui: Record<Locale, UIDictionary> = {
     contact: {
       eyebrow: 'CONTACT',
       heading:
-        'Looking for a Software & AI Engineer, or need help building a website and visual content?',
+        'Looking for a Software & AI Engineer for your team, or need a partner to ship web systems and visual content?',
+      subtext:
+        'Open to full-time roles (remote/onsite) and scoped freelance collaborations.',
       primaryCta: 'Send an Email',
       copyEmail: 'Copy Email',
       copied: 'Copied!',
       directLinksLabel: 'DIRECT CHANNELS',
+      whatsappSubtitle: 'Chat directly on WhatsApp',
       copyright: '© 2026 M Nabil Ihsan · Makassar, Indonesia.',
     },
     caseStudy: {
@@ -423,7 +457,7 @@ export const ui: Record<Locale, UIDictionary> = {
       sourceCode: 'View GitHub',
       nextProject: 'Next Project',
       discussPrompt: 'Need a similar website or automation bot?',
-      discussCta: 'Start a Project',
+      discussCta: 'Start a Conversation',
     },
   },
 };

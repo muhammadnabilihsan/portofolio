@@ -18,6 +18,8 @@ const works = defineCollection({
     techStack: z.array(z.string()),
     liveUrl: z.string().url().optional(),
     githubUrl: z.string().url().optional(),
+    impactBadge: z.string().optional(),
+    demoAnchor: z.string().optional(),
     metrics: z
       .array(
         z.object({

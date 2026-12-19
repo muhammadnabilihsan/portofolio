@@ -14,17 +14,22 @@ const t = useTranslations(lang);
 const entries = await getCollection('works', ({ data }) => data.locale === lang);
 const sortedEntries = entries.sort((a, b) => a.data.order - b.data.order);
 
-const workItems: WorkIndexItem[] = sortedEntries.map((entry) => ({
-  slugId: entry.data.slugId,
-  title: entry.data.title,
-  category: entry.data.category,
-  year: entry.data.year,
-  summary: entry.data.summary,
-  coverImage: entry.data.coverImage,
-  coverAlt: entry.data.coverAlt,
-  techStack: entry.data.techStack,
-  href: getWorkUrl(entry.data.slugId, lang),
-}));
+const workItems: WorkIndexItem[] = sortedEntries.map((entry) => {
+  const href = getWorkUrl(entry.data.slugId, lang);
+  return {
+    slugId: entry.data.slugId,
+    title: entry.data.title,
+    category: entry.data.category,
+    year: entry.data.year,
+    summary: entry.data.summary,
+    coverImage: entry.data.coverImage,
+    coverAlt: entry.data.coverAlt,
+    techStack: entry.data.techStack,
+    impactBadge: entry.data.impactBadge,
+    demoHref: entry.data.demoAnchor ? `${href}${entry.data.demoAnchor}` : undefined,
+    href,
+  };
+});
 ---
 
 <section id="works" class="scroll-mt-16 border-y border-zinc-200/80 bg-[#FAFAFA]">
@@ -48,6 +53,7 @@ const workItems: WorkIndexItem[] = sortedEntries.map((entry) => ({
         items={workItems}
         columns={t.works.columns}
         readCaseStudyLabel={t.works.readCaseStudy}
+        tryDemoLabel={t.works.tryDemo}
         previewLabel={t.works.previewLabel}
       />
     </div>

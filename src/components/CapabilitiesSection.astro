@@ -9,6 +9,9 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+
+const engineeringCards = t.capabilities.cards.filter((card) => card.tier === 'engineering');
+const creativeCards = t.capabilities.cards.filter((card) => card.tier === 'creative');
 ---
 
 <section id="capabilities" class="scroll-mt-16 bg-white">
@@ -26,39 +29,98 @@ const t = useTranslations(lang);
       </p>
     </div>
 
-    <!-- Spacious 2x2 Grid (Easy to read, uniform calm style) -->
-    <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
-      {
-        t.capabilities.cards.map((card) => {
-          const isFeatured = Boolean(card.featured);
-          return (
-            <article class="flex flex-col justify-between rounded-2xl border border-zinc-200 bg-white p-6 transition-colors hover:border-zinc-300">
-              <div>
-                <div class="flex items-center justify-between gap-2">
+    <!-- Tier 1 (65% Weight): Primary Engineering Focus -->
+    <div class="mt-10">
+      <div class="flex items-center gap-2">
+        <span class="h-1.5 w-1.5 rounded-full bg-[#0F172A]" aria-hidden="true"></span>
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0F172A]">
+          {t.capabilities.primaryTierLabel}
+        </p>
+      </div>
+
+      <div class="mt-3.5 grid grid-cols-1 gap-5 md:grid-cols-2">
+        {
+          engineeringCards.map((card) => {
+            const isFeatured = Boolean(card.featured);
+            return (
+              <article
+                class={`flex flex-col justify-between rounded-2xl border bg-white p-7 sm:p-8 shadow-2xs transition-colors ${
+                  isFeatured
+                    ? 'border-slate-300 ring-1 ring-inset ring-slate-900/[0.04] hover:border-slate-400'
+                    : 'border-zinc-300/90 hover:border-slate-400'
+                }`}
+              >
+                <div>
                   <span
-                    class={`inline-flex items-center rounded-md px-2.5 py-0.5 font-mono text-[11px] font-medium ${
+                    class={`inline-flex items-center rounded-md px-2.5 py-1 font-mono text-[11px] font-medium ${
                       isFeatured
                         ? 'bg-[#0F172A] text-white'
-                        : 'bg-zinc-100 text-slate-600'
+                        : 'bg-slate-100 text-slate-700 border border-slate-200/80'
                     }`}
                   >
                     {card.eyebrow}
                   </span>
+
+                  <h3 class="mt-4 text-xl font-bold tracking-[-0.015em] text-[#0F172A]">
+                    {card.title}
+                  </h3>
+
+                  <p class="mt-2.5 text-[15px] leading-6 text-slate-600">
+                    {card.description}
+                  </p>
+
+                  <ul class="mt-5 space-y-2.5 border-t border-zinc-100 pt-5 text-sm text-slate-700">
+                    {card.deliverables.map((item) => (
+                      <li class="flex items-start gap-2.5">
+                        <span
+                          class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0F172A]"
+                          aria-hidden="true"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+
+    <!-- Tier 2 (35% Weight): Supporting Creative Services -->
+    <div class="mt-9">
+      <div class="flex items-center gap-2">
+        <span class="h-1.5 w-1.5 rounded-full bg-slate-400" aria-hidden="true"></span>
+        <p class="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-slate-500">
+          {t.capabilities.creativeTierLabel}
+        </p>
+      </div>
+
+      <div class="mt-3.5 grid grid-cols-1 gap-4 md:grid-cols-2">
+        {
+          creativeCards.map((card) => (
+            <article class="flex flex-col justify-between rounded-xl border border-zinc-200/90 bg-[#FAFAFA] p-5 transition-colors hover:border-zinc-300 hover:bg-white">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center rounded-md border border-zinc-200 bg-white px-2 py-0.5 font-mono text-[10px] font-medium text-slate-600">
+                    {card.eyebrow}
+                  </span>
                 </div>
 
-                <h3 class="mt-4 text-lg font-bold tracking-[-0.015em] text-[#0F172A]">
+                <h3 class="mt-3 text-base font-semibold tracking-[-0.01em] text-[#0F172A]">
                   {card.title}
                 </h3>
 
-                <p class="mt-2 text-sm leading-6 text-slate-600">
+                <p class="mt-1.5 text-sm leading-6 text-slate-600">
                   {card.description}
                 </p>
 
-                <ul class="mt-4 space-y-2 border-t border-zinc-100 pt-4 text-sm text-slate-700">
+                <ul class="mt-3.5 space-y-1.5 border-t border-zinc-200/70 pt-3.5 text-[13px] text-slate-600">
                   {card.deliverables.map((item) => (
-                    <li class="flex items-start gap-2.5">
+                    <li class="flex items-start gap-2">
                       <span
-                        class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400"
+                        class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400"
                         aria-hidden="true"
                       />
                       <span>{item}</span>
@@ -67,12 +129,12 @@ const t = useTranslations(lang);
                 </ul>
               </div>
             </article>
-          );
-        })
-      }
+          ))
+        }
+      </div>
     </div>
 
-    <!-- Static Scannable Tech Stack List (No distracting marquee) -->
+    <!-- Static Scannable Tech Stack List -->
     <div class="mt-12 border-t border-zinc-200 pt-8">
       <p class="font-mono text-xs font-medium uppercase tracking-[0.12em] text-slate-500">
         {t.capabilities.stackLabel}
